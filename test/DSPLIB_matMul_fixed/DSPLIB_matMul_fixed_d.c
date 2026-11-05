@@ -115,10 +115,14 @@ int DSPLIB_matMul_fixed_d(uint32_t *pProfile, uint8_t LevelOfFeedback)
          uint32_t inp1SizeBytes = bufParamsIn1.dim_y * bufParamsIn1.stride_y;
          uint32_t outSizeBytes  = bufParamsOut.dim_y * bufParamsOut.stride_y;
 
-         void *pIn0 = (void *) TI_memalign(DSPLIB_L2DATA_ALIGNMENT, inp0SizeBytes);
-         void *pIn1 = (void *) TI_memalign(DSPLIB_L2DATA_ALIGNMENT, inp1SizeBytes);
-         memset(pIn0, 0, inp0SizeBytes);
-         memset(pIn1, 0, inp1SizeBytes);
+         /* The tiled streaming engine templates round the matrices up to whole blocks (extra rows / columns / vectors
+          * are only masked or decimated, but are still addressed), so pad the input buffers and clear them */
+         uint32_t inp0AllocBytes = inp0SizeBytes + (8 * bufParamsIn0.stride_y) + (4 * __C7X_VEC_SIZE_BYTES__);
+         uint32_t inp1AllocBytes = inp1SizeBytes + (8 * bufParamsIn1.stride_y) + (4 * __C7X_VEC_SIZE_BYTES__);
+         void    *pIn0           = (void *) TI_memalign(DSPLIB_L2DATA_ALIGNMENT, inp0AllocBytes);
+         void    *pIn1           = (void *) TI_memalign(DSPLIB_L2DATA_ALIGNMENT, inp1AllocBytes);
+         memset(pIn0, 0, inp0AllocBytes);
+         memset(pIn1, 0, inp1AllocBytes);
 
          void *pOut, *pOutCn;
          if (currPrm.outputDataLocation == DSPLIB_TEST_OUTPUT_HEAP) {

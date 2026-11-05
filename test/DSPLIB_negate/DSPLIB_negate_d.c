@@ -412,6 +412,9 @@ int coverage_test_main()
       sprintf(desc, "%s", "COVERAGE TEST");
       TI_profile_add_test(testNum++, 0, 0, 0, currentTestFail, desc);
    }
+   TI_align_free(pIn);
+   TI_align_free(pOut);
+   free(handle);
 
 #if defined(ENABLE_LDRA_COVERAGE)
    /* For every call of DSPLIB_negate_getHandleSize() the execution history is pushed

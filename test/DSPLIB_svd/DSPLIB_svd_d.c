@@ -999,6 +999,82 @@ int coverage_test_main()
    TI_profile_add_test(testNum, 0, 0, 0, currentTestFail, desc);
    testNum++;
 
+   /* CASE 1021 - Rotation (cancellation) check: 10x10 matrices that make DSPLIB_diag_rotation_check_ci report a
+    * (near) zero diagonal element in the middle of the bidiagonal form, so that rotation_test stays set in
+    * DSPLIB_svd_bidiag_to_diag_ci. Matrix 0 contains a zero row, matrix 1 is sparse. */
+   {
+      static const int8_t rotMat[2][100] = {
+          {-2,  1, -1,  2, -2,  0,  0, -1, -2,  0,
+           -1,  2,  3,  1,  3, -3,  0, -2, -1, -1,
+            0, -3,  2, -1, -1,  2,  2,  3, -2,  2,
+            2, -3,  0,  2,  0, -1, -2, -3, -1, -1,
+           -2,  1,  2, -3,  3,  0,  3, -1, -1, -2,
+            0,  0,  0,  0,  0,  0,  0,  0,  0,  0,
+           -1,  3,  1,  2,  0,  2,  2,  1,  0, -3,
+            2,  0, -1,  0,  0, -1,  1, -3, -1, -3,
+           -3,  0,  2, -3,  1,  1, -3, -1, -2, -2,
+            2,  1,  2, -3, -3, -2,  1,  3,  1, -3},
+          { 3,  0,  0,  0,  0,  0,  0,  0,  0,  3,
+            2,  0,  0,  0,  0,  0, -3,  1,  2,  0,
+            3,  0,  1,  0,  0,  0, -3,  0,  0,  0,
+            0,  2,  1,  0, -3,  0,  0,  2,  0,  0,
+            0,  0,  0,  3,  0,  0,  0,  0,  0,  0,
+            0,  0,  0,  0,  0, -3,  0,  0,  1,  0,
+            1,  0,  0,  0,  0,  0,  2,  0,  0,  0,
+            0,  0,  0,  0,  3,  0, -2,  0,  2,  2,
+            0,  0,  0,  0,  0,  0,  0,  0,  0,  0,
+            0,  0,  0,  0,  0,  0,  0,  0,  0,  0}};
+      const uint32_t rotDim = 10;
+      uint32_t       rotType, rotIdx, rotForm, rr, cc;
+      for (rotType = 0; rotType < 2; rotType++) {
+         uint32_t dtype = (rotType == 0) ? DSPLIB_FLOAT32 : DSPLIB_FLOAT64;
+         uint32_t eleSz = (rotType == 0) ? sizeof(float) : sizeof(double);
+
+         bufParamsA.data_type = bufParamsU.data_type = bufParamsV.data_type = dtype;
+         bufParamsDiag.data_type = bufParamsSuperdiag.data_type = dtype;
+         bufParamsA.dim_x = bufParamsA.dim_y = rotDim;
+         bufParamsU.dim_x = bufParamsU.dim_y = rotDim;
+         bufParamsV.dim_x = bufParamsV.dim_y = rotDim;
+         bufParamsA.stride_y = bufParamsU.stride_y = bufParamsV.stride_y = rotDim * eleSz;
+         bufParamsDiag.dim_x = bufParamsSuperdiag.dim_x = rotDim;
+         kerInitArgs.dimX        = rotDim;
+         kerInitArgs.dimY        = rotDim;
+         kerInitArgs.strideURows = rotDim * eleSz;
+         kerInitArgs.strideVRows = rotDim * eleSz;
+         kerInitArgs.funcStyle   = DSPLIB_FUNCTION_OPTIMIZED;
+
+         for (rotIdx = 0; rotIdx < 2; rotIdx++) {
+            for (rotForm = 0; rotForm < 2; rotForm++) {
+               kerInitArgs.enableReducedForm = rotForm;
+
+               memset(pSuperDiag, 0, 1024);
+               for (rr = 0; rr < rotDim; rr++) {
+                  for (cc = 0; cc < rotDim; cc++) {
+                     if (rotType == 0) {
+                        ((float *) pA)[cc + rr * rotDim] = (float) rotMat[rotIdx][cc + rr * rotDim];
+                     }
+                     else {
+                        ((double *) pA)[cc + rr * rotDim] = (double) rotMat[rotIdx][cc + rr * rotDim];
+                     }
+                  }
+               }
+
+               status_init = DSPLIB_svd_init(handle, &bufParamsA, &bufParamsU, &bufParamsV, &bufParamsDiag,
+                                             &bufParamsSuperdiag, &kerInitArgs);
+               status_opt  = DSPLIB_ERR_FAILURE;
+               if (status_init == DSPLIB_SUCCESS) {
+                  status_opt = DSPLIB_svd_exec(handle, pA, pU, pV, pDiag, pSuperDiag, pU1, pV1, pScratch);
+               }
+               currentTestFail = ((status_init != DSPLIB_SUCCESS) || (status_opt != DSPLIB_SUCCESS));
+               fail            = ((fail == 1) || currentTestFail == 1) ? 1 : 0;
+            }
+         }
+      }
+      sprintf(desc, "%s", "COVERAGE TEST");
+      TI_profile_add_test(testNum, 0, 0, 0, currentTestFail, desc);
+      testNum++;
+   }
+
    TI_align_free(pA);
    TI_align_free(pU);
    TI_align_free(pV);

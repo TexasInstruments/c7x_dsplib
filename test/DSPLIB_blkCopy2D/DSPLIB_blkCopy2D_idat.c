@@ -1710,6 +1710,83 @@ static blkCopy2D_testParams_t testParams[] = {
         111                        // testID
     },
 #endif
+
+/* Test cases for remaining data types (INT64, UINT8/16/32/64) */
+#if (defined(ALL_TEST_CASES) || (TEST_CASE == 112) || (TEST_CATEGORY == 100))
+    {
+        RANDOM,
+        NULL,                    //*staticIn
+        NULL,                    //*staticOut
+        DSPLIB_INT64,            // dataType
+        64,                      // width
+        4,                       // height
+        64 * sizeof(int64_t),    // strideIn (bytes)
+        64 * sizeof(int64_t),    // strideOut (bytes)
+        DSPLIB_TEST_OUTPUT_MSMC, // outputDataLocation
+        1,                       // numReps
+        112                      // testID
+    },
+#endif
+#if (defined(ALL_TEST_CASES) || (TEST_CASE == 113) || (TEST_CATEGORY == 100))
+    {
+        RANDOM,
+        NULL,                    //*staticIn
+        NULL,                    //*staticOut
+        DSPLIB_UINT8,            // dataType
+        64,                      // width
+        4,                       // height
+        64 * sizeof(uint8_t),    // strideIn (bytes)
+        64 * sizeof(uint8_t),    // strideOut (bytes)
+        DSPLIB_TEST_OUTPUT_MSMC, // outputDataLocation
+        1,                       // numReps
+        113                      // testID
+    },
+#endif
+#if (defined(ALL_TEST_CASES) || (TEST_CASE == 114) || (TEST_CATEGORY == 100))
+    {
+        RANDOM,
+        NULL,                    //*staticIn
+        NULL,                    //*staticOut
+        DSPLIB_UINT16,           // dataType
+        64,                      // width
+        4,                       // height
+        64 * sizeof(uint16_t),   // strideIn (bytes)
+        64 * sizeof(uint16_t),   // strideOut (bytes)
+        DSPLIB_TEST_OUTPUT_MSMC, // outputDataLocation
+        1,                       // numReps
+        114                      // testID
+    },
+#endif
+#if (defined(ALL_TEST_CASES) || (TEST_CASE == 115) || (TEST_CATEGORY == 100))
+    {
+        RANDOM,
+        NULL,                    //*staticIn
+        NULL,                    //*staticOut
+        DSPLIB_UINT32,           // dataType
+        64,                      // width
+        4,                       // height
+        64 * sizeof(uint32_t),   // strideIn (bytes)
+        64 * sizeof(uint32_t),   // strideOut (bytes)
+        DSPLIB_TEST_OUTPUT_MSMC, // outputDataLocation
+        1,                       // numReps
+        115                      // testID
+    },
+#endif
+#if (defined(ALL_TEST_CASES) || (TEST_CASE == 116) || (TEST_CATEGORY == 100))
+    {
+        RANDOM,
+        NULL,                    //*staticIn
+        NULL,                    //*staticOut
+        DSPLIB_UINT64,           // dataType
+        64,                      // width
+        4,                       // height
+        64 * sizeof(uint64_t),   // strideIn (bytes)
+        64 * sizeof(uint64_t),   // strideOut (bytes)
+        DSPLIB_TEST_OUTPUT_MSMC, // outputDataLocation
+        1,                       // numReps
+        116                      // testID
+    },
+#endif
 };
 
 /*

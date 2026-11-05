@@ -113,6 +113,13 @@ int DSPLIB_deinterleave_d(uint32_t *pProfile, uint8_t LevelOfFeedback)
          else
             eleCount = __C7X_VEC_SIZE_BYTES__ / DSPLIB_sizeof(currPrm.dataType);
          int32_t dim_y_padded     = DSPLIB_ROW_STRIDE(currPrm.heightIn, eleCount);
+         /* Packed 2-channel input: allocate the exact size so an SE read past the buffer end is caught */
+         if ((currPrm.widthIn == 2) && ((uint32_t) currPrm.strideIn == 2U * DSPLIB_sizeof(currPrm.dataType))) {
+            dim_y_padded = currPrm.heightIn;
+         }
+         else {
+            /* Nothing to do here */
+         }
          int32_t dim_y_padded_out = DSPLIB_ROW_STRIDE(currPrm.heightOut, eleCount);
 
          uint64_t inpSize = bufParamsIn.stride_y * dim_y_padded;

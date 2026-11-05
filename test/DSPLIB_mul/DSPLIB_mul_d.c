@@ -415,6 +415,7 @@ int coverage_test_main()
    TI_align_free(pIn1);
    TI_align_free(pIn2);
    TI_align_free(pOut);
+   free(handle);
 
 #if defined(ENABLE_LDRA_COVERAGE)
    /* For every call of DSPLIB_mul_getHandleSize() the execution history is pushed

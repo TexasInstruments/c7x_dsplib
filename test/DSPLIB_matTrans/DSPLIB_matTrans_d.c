@@ -468,6 +468,10 @@ int coverage_test_main()
       TI_profile_add_test(testNum++, 0, 0, 0, currentTestFail, desc);
    }
 
+   TI_align_free(pIn);
+   TI_align_free(pOut);
+   free(handle);
+
 #if defined(ENABLE_LDRA_COVERAGE)
    /* For every call of DSPLIB_matTrans_getHandleSize() the execution history is pushed
       as this function is the anchor point for LDRA in .cpp kernel files.

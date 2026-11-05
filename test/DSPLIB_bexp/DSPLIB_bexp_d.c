@@ -93,7 +93,13 @@ int DSPLIB_bexp_d(uint32_t *pProfile, uint8_t LevelOfFeedback)
          dataWidth   = DSPLIB_sizeof(currPrm.dataType);
          outputWidth = DSPLIB_sizeof(bufParamsOut.data_type);
 
-         void *pIn = (void *) TI_memalign(DSPLIB_L2DATA_ALIGNMENT, bufParamsIn.dim_x * dataWidth);
+         /* The kernel loads whole vectors (the tail is masked), so pad the input to a full vector and clear it */
+         int32_t eleCount   = __C7X_VEC_SIZE_BYTES__ / dataWidth;
+         int32_t inBufBytes = DSPLIB_ceilingDiv(bufParamsIn.dim_x, eleCount) * eleCount * dataWidth;
+         void   *pIn        = (void *) TI_memalign(DSPLIB_L2DATA_ALIGNMENT, inBufBytes);
+         if (pIn) {
+            memset(pIn, 0, inBufBytes);
+         }
          void *pOut, *pOutCn;
          if (currPrm.outputDataLocation == DSPLIB_TEST_OUTPUT_HEAP) {
             pOut   = (void *) TI_memalign(DSPLIB_L2DATA_ALIGNMENT, bufParamsOut.dim_x * outputWidth);
@@ -325,6 +331,9 @@ int coverage_test_main()
    void                *pIn        = (void *) TI_memalign(DSPLIB_L2DATA_ALIGNMENT, 64);
    void                *pOut       = (void *) TI_memalign(DSPLIB_L2DATA_ALIGNMENT, 64);
 
+   memset(pIn, 0, 64);
+   memset(pOut, 0, 64);
+
    bufParamsIn.dim_x  = 16;
    bufParamsOut.dim_x = 16;
    while (testNum <= 1006) {
@@ -411,6 +420,10 @@ int coverage_test_main()
       sprintf(desc, "%s", "COVERAGE TEST");
       TI_profile_add_test(testNum++, 0, 0, 0, currentTestFail, desc);
    }
+
+   TI_align_free(pIn);
+   TI_align_free(pOut);
+   free(handle);
 
 #if defined(ENABLE_LDRA_COVERAGE)
    /* For every call of DSPLIB_bexp_getHandleSize() the execution history is pushed

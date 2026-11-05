@@ -191,24 +191,6 @@ DSPLIB_STATUS DSPLIB_matMul_fixed_generic_exec_ci(DSPLIB_kernelHandle handle,
                                                   void *restrict pIn1,
                                                   void *restrict pOut);
 
-template <typename dataType> void printStridedMat(char *inStr, int Nrows, int colStride, dataType *inMat)
-{
-   printf("Nrwo: %d, colStride: %d\n", Nrows, colStride);
-   printf("%s:\n", inStr);
-   dataType *printMat = inMat;
-   for (int i = 0; i < Nrows; i++) {
-      for (int j = 0; j < colStride; j++) {
-         printf("%8d", (int16_t) *printMat++);
-      }
-      printf("\n");
-   }
-   printf("\n");
-}
-template void printStridedMat<int16_t>(char *inStr, int Nrows, int colStride, int16_t *inMat);
-template void printStridedMat<int8_t>(char *inStr, int Nrows, int colStride, int8_t *inMat);
-// template void printStridedMat<float>(char *inStr, int Nrows, int colStride, float *inMat);
-// template void printStridedMat<double>(char *inStr, int Nrows, int colStride, double *inMat);
-
 template <typename dataType>
 DSPLIB_STATUS DSPLIB_matMul_fixed_generic_init_ci(DSPLIB_kernelHandle                 handle,
                                                   const DSPLIB_bufParams2D_t         *bufParamsIn0,

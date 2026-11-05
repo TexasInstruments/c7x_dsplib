@@ -345,7 +345,7 @@ int coverage_test_main()
    bufParamsOut.dim_y    = 2;
    bufParamsOut.stride_y = 32;
 
-   while (testNum <= 1005) {
+   while (testNum <= 1007) {
       switch (testNum) {
       case 1000:
          bufParamsIn.data_type  = DSPLIB_INT32;
@@ -390,6 +390,28 @@ int coverage_test_main()
          kerInitArgs.funcStyle  = DSPLIB_FUNCTION_OPTIMIZED;
          status_opt             = DSPLIB_blkCopy2D_init(handle, &bufParamsIn, &bufParamsOut, &kerInitArgs);
          currentTestFail        = ((status_nat != DSPLIB_ERR_INVALID_TYPE) || (status_opt != DSPLIB_ERR_INVALID_TYPE));
+         break;
+      case 1006:
+         bufParamsIn.data_type  = DSPLIB_INT32;
+         bufParamsOut.data_type = DSPLIB_INT32;
+         bufParamsOut.dim_x     = bufParamsIn.dim_x + 1;
+         kerInitArgs.funcStyle  = DSPLIB_FUNCTION_NATC;
+         status_nat             = DSPLIB_blkCopy2D_init_checkParams(handle, &bufParamsIn, &bufParamsOut, &kerInitArgs);
+         kerInitArgs.funcStyle  = DSPLIB_FUNCTION_OPTIMIZED;
+         status_opt             = DSPLIB_blkCopy2D_init_checkParams(handle, &bufParamsIn, &bufParamsOut, &kerInitArgs);
+         currentTestFail = ((status_nat != DSPLIB_ERR_INVALID_DIMENSION) || (status_opt != DSPLIB_ERR_INVALID_DIMENSION));
+         bufParamsOut.dim_x = bufParamsIn.dim_x;
+         break;
+      case 1007:
+         bufParamsIn.data_type  = DSPLIB_INT32;
+         bufParamsOut.data_type = DSPLIB_INT32;
+         bufParamsOut.dim_y     = bufParamsIn.dim_y + 1;
+         kerInitArgs.funcStyle  = DSPLIB_FUNCTION_NATC;
+         status_nat             = DSPLIB_blkCopy2D_init_checkParams(handle, &bufParamsIn, &bufParamsOut, &kerInitArgs);
+         kerInitArgs.funcStyle  = DSPLIB_FUNCTION_OPTIMIZED;
+         status_opt             = DSPLIB_blkCopy2D_init_checkParams(handle, &bufParamsIn, &bufParamsOut, &kerInitArgs);
+         currentTestFail = ((status_nat != DSPLIB_ERR_INVALID_DIMENSION) || (status_opt != DSPLIB_ERR_INVALID_DIMENSION));
+         bufParamsOut.dim_y = bufParamsIn.dim_y;
          break;
       default:
          break;

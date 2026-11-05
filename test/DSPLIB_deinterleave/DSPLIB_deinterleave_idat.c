@@ -2001,6 +2001,42 @@ static DSPLIB_deinterleave_testParams_t testParams[] = {
     },
 #endif
 
+#if (defined(ALL_TEST_CASES) || (TEST_CASE == 106))
+    {
+        RANDOM,                                                              // testPattern
+        NULL,                                                                // *staticIn
+        NULL,                                                                // *staticOut
+        DSPLIB_FLOAT32,                                                      // dataType
+        2,                                                                   // widthIn
+        512,                                                                 // heightIn
+        8,                                                                   // strideIn
+        512,                                                                 // widthOut
+        2,                                                                   // heightOut
+        DSPLIB_CALC_STRIDE(512 * sizeof(float), DSPLIB_ALIGN_SHIFT_64BYTES), // strideOut
+        DSPLIB_TEST_OUTPUT_MSMC,                                             // Output data location
+        1,                                                                   // number of reps.
+        106                                                                  // test ID
+    },
+#endif
+
+#if (defined(ALL_TEST_CASES) || (TEST_CASE == 107))
+    {
+        RANDOM,                                                               // testPattern
+        NULL,                                                                 // *staticIn
+        NULL,                                                                 // *staticOut
+        DSPLIB_FLOAT64,                                                       // dataType
+        2,                                                                    // widthIn
+        512,                                                                  // heightIn
+        16,                                                                   // strideIn
+        512,                                                                  // widthOut
+        2,                                                                    // heightOut
+        DSPLIB_CALC_STRIDE(512 * sizeof(double), DSPLIB_ALIGN_SHIFT_64BYTES), // strideOut
+        DSPLIB_TEST_OUTPUT_MSMC,                                              // Output data location
+        1,                                                                    // number of reps.
+        107                                                                   // test ID
+    },
+#endif
+
 };
 
 /*

@@ -58,7 +58,7 @@ int DSPLIB_sqr_d(uint32_t *pProfile, uint8_t LevelOfFeedback)
 #if (!(EVM_TEST))
    // file IO for Loki benchmarking
    FILE *fpOutputCSV = fopen("DSPLIB_sqr.csv", "w+");
-   fprintf(fpOutputCSV, "Kernel, Test ID, Test type, Bit Width, Parameters, Data size, Batch size, Filter size, Arch "
+   fprintf(fpOutputCSV, "Kernel, Test ID, Test type, Bit Width, Parameters, Data size, Arch "
                         "cycles, Loki cycles, Loki/Arch cycles, Pass/Fail\n");
 #endif
 
@@ -283,9 +283,9 @@ int DSPLIB_sqr_d(uint32_t *pProfile, uint8_t LevelOfFeedback)
 #if (!(EVM_TEST))
             // write to CSV, must happen prior to write to screen because TI_profile_forsqra_sqr clears values in
             // counters
-            fprintf(fpOutputCSV, "sqr, %d, %d, %d, Data size:%d, %d, %d, %d, %lu, %lu, %.2f, %d\n", testNum,
+            fprintf(fpOutputCSV, "sqr, %d, %d, %d, Data size:%d, %d, %lu, %lu, %.2f, %d\n", testNum,
                     currPrm.testPattern, DSPLIB_sizeof(bufParamsIn.data_type) * 8, currPrm.dataSize, currPrm.dataSize,
-                    archCycles, cycles[TI_PROFILE_KERNEL_OPT],
+                    (unsigned long) archCycles, (unsigned long) cycles[TI_PROFILE_KERNEL_OPT],
                     ((DSPLIB_F32) cycles[TI_PROFILE_KERNEL_OPT]) / ((DSPLIB_F32) archCycles), !currentTestFail);
 #endif
 
@@ -408,6 +408,7 @@ int coverage_test_main()
 
    TI_align_free(pIn);
    TI_align_free(pOut);
+   free(handle);
 
 #if defined(ENABLE_LDRA_COVERAGE)
    /* For every call of DSPLIB_sqr_getHandleSize() the execution history is pushed

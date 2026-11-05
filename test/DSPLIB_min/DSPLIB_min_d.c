@@ -134,7 +134,7 @@ int DSPLIB_min_d(uint32_t *pProfile, uint8_t LevelOfFeedback)
 
             if (currPrm.dataType == DSPLIB_FLOAT32 || currPrm.dataType == DSPLIB_FLOAT64) {
                TI_fillBuffer_float(prm[tpi].testPattern, 0, pIn, prm[tpi].staticIn, bufParamsIn.dim_x, 1, 0,
-                                   sizeof(DSPLIB_F32), testPatternString);
+                                   dataWidth, testPatternString);
             }
             else {
                TI_fillBuffer(prm[tpi].testPattern, (uint8_t) 255, pIn, prm[tpi].staticIn, bufParamsIn.dim_x, 1, 0,
@@ -226,7 +226,7 @@ int DSPLIB_min_d(uint32_t *pProfile, uint8_t LevelOfFeedback)
 #endif
             if (currPrm.dataType == DSPLIB_FLOAT32 || currPrm.dataType == DSPLIB_FLOAT64) {
                status_nat_vs_opt = TI_compare_mem_2D_float((void *) pOut, (void *) pOutCn, 10e-4, (double) powf(2, -10),
-                                                           bufParamsOut.dim_x, 1, 0, sizeof(DSPLIB_F32));
+                                                           bufParamsOut.dim_x, 1, 0, dataWidth);
             }
             else {
                status_nat_vs_opt = TI_compare_mem_2D((void *) pOut, (void *) pOutCn, 0, 0, bufParamsOut.dim_x, 1, 0,
@@ -426,6 +426,7 @@ int coverage_test_main()
    }
    TI_align_free(pIn);
    TI_align_free(pOut);
+   free(handle);
 
 #if defined(ENABLE_LDRA_COVERAGE)
    /* For every call of DSPLIB_min_getHandleSize() the execution history is pushed
