@@ -1,0 +1,128 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1430" height="500" viewBox="0 0 1430 500" font-family="Segoe UI, Arial, sans-serif">
+  <rect width="1430" height="500" fill="#ffffff"/>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="7" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L8,3 L0,6 Z" fill="#475569"/>
+    </marker>
+    <marker id="arrowg" markerWidth="10" markerHeight="10" refX="7" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L8,3 L0,6 Z" fill="#94a3b8"/>
+    </marker>
+  </defs>
+
+  <text x="715" y="34" text-anchor="middle" font-size="22" font-weight="700" fill="#0f172a">cmplx_mag: block diagram (cfloat32, cfloat64)</text>
+
+  <!-- ===== Per-pass data path ===== -->
+  <!-- Input -->
+  <rect x="30" y="70" width="120" height="100" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+  <text x="90" y="104" text-anchor="middle" font-size="15" font-weight="700" fill="#92400e">Input x</text>
+  <text x="90" y="126" text-anchor="middle" font-size="11.5" fill="#92400e">N complex samples</text>
+  <text x="90" y="143" text-anchor="middle" font-size="11.5" fill="#92400e">(re, im interleaved)</text>
+
+  <line x1="150" y1="120" x2="176" y2="120" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- Stream engines -->
+  <rect x="178" y="70" width="180" height="100" rx="10" fill="#ccfbf1" stroke="#0d9488" stroke-width="2"/>
+  <text x="268" y="92" text-anchor="middle" font-size="15" font-weight="700" fill="#115e59">Stream engines</text>
+  <text x="268" y="111" text-anchor="middle" font-size="12.5" fill="#134e4a">SE0 = re, SE1 = im</text>
+  <text x="268" y="127" text-anchor="middle" font-size="12.5" fill="#134e4a">linear streams, DECIM 2,</text>
+  <text x="268" y="143" text-anchor="middle" font-size="12.5" fill="#134e4a">no pack, no deal, no</text>
+  <text x="268" y="159" text-anchor="middle" font-size="12.5" fill="#134e4a">transposed streams</text>
+  <text x="268" y="188" text-anchor="middle" font-size="12" fill="#64748b">SE0 at x, SE1 at x+1, DECDIM tail</text>
+
+  <line x1="358" y1="120" x2="384" y2="120" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- Square and add -->
+  <rect x="386" y="70" width="165" height="100" rx="10" fill="#ccfbf1" stroke="#0d9488" stroke-width="2"/>
+  <text x="468" y="95" text-anchor="middle" font-size="15" font-weight="700" fill="#115e59">Square and add</text>
+  <text x="468" y="117" text-anchor="middle" font-size="12.5" fill="#134e4a">q = re&#178; + im&#178;</text>
+  <text x="468" y="134" text-anchor="middle" font-size="12.5" fill="#134e4a">two multiplies, one fma;</text>
+  <text x="468" y="151" text-anchor="middle" font-size="12.5" fill="#134e4a">re and im arrive split</text>
+
+  <line x1="551" y1="120" x2="577" y2="120" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- Reciprocal sqrt estimate -->
+  <rect x="579" y="70" width="150" height="100" rx="10" fill="#f3e8ff" stroke="#9333ea" stroke-width="2"/>
+  <text x="654" y="95" text-anchor="middle" font-size="15" font-weight="700" fill="#6b21a8">Reciprocal sqrt</text>
+  <text x="654" y="117" text-anchor="middle" font-size="12.5" fill="#3b0764">p0 &#8776; 1/&#8730;q</text>
+  <text x="654" y="134" text-anchor="middle" font-size="12.5" fill="#3b0764">hardware estimate,</text>
+  <text x="654" y="151" text-anchor="middle" font-size="12.5" fill="#3b0764">8 bits accurate</text>
+  <text x="654" y="188" text-anchor="middle" font-size="12" fill="#64748b">VRSQRSP / VRSQRDP</text>
+
+  <line x1="729" y1="120" x2="755" y2="120" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- Newton steps -->
+  <rect x="757" y="70" width="240" height="100" rx="10" fill="#f3e8ff" stroke="#9333ea" stroke-width="2"/>
+  <text x="877" y="95" text-anchor="middle" font-size="15" font-weight="700" fill="#6b21a8">Newton refinement</text>
+  <text x="877" y="117" text-anchor="middle" font-size="12.5" fill="#3b0764">y = y0&#183;(1.5 &#8722; y0&#183;p0/2)</text>
+  <text x="877" y="134" text-anchor="middle" font-size="12.5" fill="#3b0764">cfloat32: one step, p0/2 by exponent subtract</text>
+  <text x="877" y="151" text-anchor="middle" font-size="12.5" fill="#3b0764">cfloat64: three coupled steps, h = x0/2 by __scale</text>
+
+  <line x1="997" y1="120" x2="1023" y2="120" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- Select bounds -->
+  <rect x="1025" y="70" width="160" height="100" rx="10" fill="#f3e8ff" stroke="#9333ea" stroke-width="2"/>
+  <text x="1105" y="95" text-anchor="middle" font-size="15" font-weight="700" fill="#6b21a8">NaN select</text>
+  <text x="1105" y="117" text-anchor="middle" font-size="12.5" fill="#3b0764">q = 0 or +inf gives NaN</text>
+  <text x="1105" y="134" text-anchor="middle" font-size="12.5" fill="#3b0764">NaN lanes take q (0, inf)</text>
+  <text x="1105" y="151" text-anchor="middle" font-size="12.5" fill="#3b0764">one compare, one select</text>
+
+  <line x1="1185" y1="120" x2="1211" y2="120" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- Store -->
+  <rect x="1213" y="70" width="95" height="100" rx="10" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/>
+  <text x="1260" y="95" text-anchor="middle" font-size="15" font-weight="700" fill="#075985">Store</text>
+  <text x="1260" y="117" text-anchor="middle" font-size="12" fill="#0c4a6e">SA0 address,</text>
+  <text x="1260" y="134" text-anchor="middle" font-size="12" fill="#0c4a6e">predicated</text>
+  <text x="1260" y="151" text-anchor="middle" font-size="12" fill="#0c4a6e">store</text>
+
+  <line x1="1308" y1="120" x2="1324" y2="120" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- Output -->
+  <rect x="1326" y="70" width="80" height="100" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+  <text x="1366" y="104" text-anchor="middle" font-size="15" font-weight="700" fill="#92400e">Output y</text>
+  <text x="1366" y="126" text-anchor="middle" font-size="11" fill="#92400e">N real values</text>
+  <text x="1366" y="143" text-anchor="middle" font-size="11" fill="#92400e">&#8730;(re&#178;+im&#178;)</text>
+
+  <!-- tap into the segment chain -->
+  <circle cx="158" cy="120" r="4" fill="#475569"/>
+  <line x1="158" y1="120" x2="158" y2="316" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- ===== How the block is run ===== -->
+  <text x="176" y="292" font-size="13" font-weight="700" fill="#64748b">once per call: one loop covers the whole block, the last pass is short</text>
+  <line x1="176" y1="300" x2="1401" y2="300" stroke="#cbd5e1" stroke-width="1"/>
+
+  <!-- split -->
+  <rect x="30" y="318" width="200" height="96" rx="10" fill="#ccfbf1" stroke="#0d9488" stroke-width="2"/>
+  <text x="130" y="344" text-anchor="middle" font-size="15" font-weight="700" fill="#115e59">Pass count</text>
+  <text x="130" y="367" text-anchor="middle" font-size="12.5" fill="#134e4a">numPass = ceil(N / lanes)</text>
+  <text x="130" y="384" text-anchor="middle" font-size="12.5" fill="#134e4a">last pass: N mod lanes samples</text>
+  <text x="130" y="436" text-anchor="middle" font-size="12" fill="#64748b">lanes: cfloat32 8, cfloat64 4</text>
+  <text x="130" y="452" text-anchor="middle" font-size="12" fill="#64748b">N = 0 is rejected by init</text>
+
+  <line x1="230" y1="366" x2="258" y2="366" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- segment 0 -->
+  <rect x="260" y="318" width="600" height="96" rx="10" fill="#f3e8ff" stroke="#9333ea" stroke-width="2"/>
+  <text x="560" y="344" text-anchor="middle" font-size="15" font-weight="700" fill="#6b21a8">Loop over all passes</text>
+  <text x="560" y="367" text-anchor="middle" font-size="12.5" fill="#3b0764">one software-pipelined loop, one vector from SE0 and one from SE1 per trip</text>
+  <text x="560" y="384" text-anchor="middle" font-size="12.5" fill="#3b0764">II per trip: cfloat32 4 (8 samples), cfloat64 11 (4 samples)</text>
+  <text x="560" y="401" text-anchor="middle" font-size="12.5" fill="#3b0764">same loop body for every block size, no switch</text>
+
+  <text x="879" y="356" text-anchor="middle" font-size="11" fill="#64748b">tail</text>
+  <line x1="860" y1="366" x2="898" y2="366" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- segment 1 -->
+  <rect x="900" y="318" width="501" height="96" rx="10" fill="#ccfbf1" stroke="#0d9488" stroke-width="2"/>
+  <text x="1150" y="344" text-anchor="middle" font-size="15" font-weight="700" fill="#115e59">Tail (last pass)</text>
+  <text x="1150" y="367" text-anchor="middle" font-size="12.5" fill="#134e4a">no separate segment: the last row is short</text>
+  <text x="1150" y="384" text-anchor="middle" font-size="12.5" fill="#134e4a">DECDIM zero-fills the unused lanes (SE0 2N, SE1 2N-1 raw elements)</text>
+  <text x="1150" y="401" text-anchor="middle" font-size="12.5" fill="#134e4a">the store predicate masks unused lanes, no tail loop</text>
+
+  <!-- result back into the output -->
+  <line x1="1366" y1="318" x2="1366" y2="172" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="1374" y="250" font-size="13" font-weight="700" fill="#075985">result y</text>
+
+  <!-- notes -->
+  <text x="715" y="474" text-anchor="middle" font-size="12" fill="#64748b">Natural-C reference (_cn) uses the library sqrt. The C7x versions use the reciprocal sqrt estimate with an exponent-trick Newton step (f32) / coupled steps (f64); q = 0 gives 0, q = +inf gives +inf.</text>
+  <text x="715" y="492" text-anchor="middle" font-size="12" fill="#64748b">Only cfloat32 and cfloat64 are supported; cshort and cint were removed. Decimated linear streams avoid transposed streams (slow on the EVM, erratum i2505). Loki rejects DECIM for 32/64-bit elements; host emulation and the EVM run it.</text>
+</svg>
