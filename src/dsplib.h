@@ -21,6 +21,7 @@
 #include "DSPLIB_cholesky/DSPLIB_cholesky_inplace.h"
 #include "DSPLIB_cholesky/DSPLIB_cholesky_solver.h"
 #include "DSPLIB_complexMatrixMultiply/DSPLIB_complexMatrixMultiply.h"
+#include "DSPLIB_cmplx_conj/DSPLIB_cmplx_conj.h"
 #include "DSPLIB_cmplx_mag/DSPLIB_cmplx_mag.h"
 #include "DSPLIB_deinterleave/DSPLIB_deinterleave.h"
 #include "DSPLIB_diag/DSPLIB_diag.h"
