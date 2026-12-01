@@ -23,6 +23,7 @@ typedef struct {
    uint32_t dataSizeOut;
    uint32_t outputDataLocation; // 0 -> HEAP (probably L2SRAM), 1 -> MSMC
    uint32_t numReps;
+   uint8_t  conjugateA; /* 0 = bilinear a*b, 1 = Hermitian a^H*b (complex types only) */
    uint32_t testID;
 } DSPLIB_dotprod_testParams_t;
 

@@ -89,6 +89,30 @@ extern DSPLIB_STATUS
 DSPLIB_dotprod_exec_ci(DSPLIB_kernelHandle handle, void *restrict pIn1, void *restrict pIn2, void *restrict pOut);
 
 /*!
+ *  @brief Initialization function for the C7x implementation of the complex
+ *         datatypes (cfloat, cint, cshort). Same contract as
+ *         @ref DSPLIB_dotprod_init_ci.
+ */
+template <typename dataType>
+extern DSPLIB_STATUS DSPLIB_dotprod_init_ci_cplx(DSPLIB_kernelHandle            handle,
+                                                 const DSPLIB_bufParams1D_t    *bufParamsIn,
+                                                 const DSPLIB_bufParams1D_t    *bufParamsOut,
+                                                 const DSPLIB_dotprod_InitArgs *pKerInitArgs);
+
+/*!
+ *  @brief Main execution function for the C7x implementation of the complex
+ *         datatypes (cfloat, cint, cshort). Same contract as
+ *         @ref DSPLIB_dotprod_exec_ci.
+ *
+ *  @tparam dataType   Complex element type (cfloat, cint or cshort)
+ *  @tparam conjugateA When true computes the Hermitian product a^H * b,
+ *                     otherwise the bilinear product a * b.
+ */
+template <typename dataType, bool conjugateA>
+extern DSPLIB_STATUS
+DSPLIB_dotprod_exec_ci_cplx(DSPLIB_kernelHandle handle, void *restrict pIn1, void *restrict pIn2, void *restrict pOut);
+
+/*!
  *  @brief This function is the main execution function for the natural
  *         C implementation of the kernel. The function declaration conforms
  *         to the declaration of @ref DSPLIB_dotprod_exec.
@@ -123,6 +147,9 @@ typedef struct {
     *         @ref DSPLIB_dotprod_init that will be retrieved
     *         and used by @ref DSPLIB_dotprod_exec                */
    int32_t blockSize;
+   /*! @brief Mirrors @ref DSPLIB_dotprod_InitArgs::conjugateA (complex types
+    *         only); stored at init time so exec needs no InitArgs pointer.   */
+   uint8_t conjugateA;
 
    uint8_t bufPblock[DSPLIB_DOTPROD_IXX_IXX_OXX_PBLOCK_SIZE];
 } DSPLIB_dotprod_PrivArgs;

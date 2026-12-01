@@ -30,6 +30,12 @@ __attribute__((section(".ddrData"), aligned(64))) int8_t  ddrBuffer[2048 * 1024]
 #endif
 #endif // WIN32
 
+static inline int32_t isComplexType(uint32_t dataType)
+{
+   return (dataType == DSPLIB_CFLOAT32) || (dataType == DSPLIB_CFLOAT64) || (dataType == DSPLIB_CINT32) ||
+          (dataType == DSPLIB_CINT16);
+}
+
 int16_t volatile volatileSum = 0; // use volatile to keep compiler from removing this operation
 
 int DSPLIB_dotprod_d(uint32_t *pProfile, uint8_t LevelOfFeedback)
@@ -92,7 +98,11 @@ int DSPLIB_dotprod_d(uint32_t *pProfile, uint8_t LevelOfFeedback)
 
          currentTestFail = 0;
 
-         kerInitArgs.dataSize = currPrm.dataSize;
+         kerInitArgs.dataSize   = currPrm.dataSize;
+         kerInitArgs.conjugateA = currPrm.conjugateA;
+
+         /* Complex types carry interleaved (re, im) pairs: every complex sample occupies two scalar slots */
+         const uint32_t COMPLEX_FACTOR = isComplexType(currPrm.dataType) ? 2 : 1;
 
          bufParamsIn.data_type = currPrm.dataType;
          bufParamsIn.dim_x     = currPrm.dataSize;
@@ -123,17 +133,17 @@ int DSPLIB_dotprod_d(uint32_t *pProfile, uint8_t LevelOfFeedback)
             dataWidthOut = DSPLIB_sizeof(bufParamsOut.data_type);
          }
 
-         void *pIn1 = (void *) TI_memalign(DSPLIB_L2DATA_ALIGNMENT, bufParamsIn.dim_x * dataWidth);
-         void *pIn2 = (void *) TI_memalign(DSPLIB_L2DATA_ALIGNMENT, bufParamsIn.dim_x * dataWidth);
+         void *pIn1 = (void *) TI_memalign(DSPLIB_L2DATA_ALIGNMENT, bufParamsIn.dim_x * dataWidth * COMPLEX_FACTOR);
+         void *pIn2 = (void *) TI_memalign(DSPLIB_L2DATA_ALIGNMENT, bufParamsIn.dim_x * dataWidth * COMPLEX_FACTOR);
 
          void *pOut, *pOutCn;
          if (currPrm.outputDataLocation == DSPLIB_TEST_OUTPUT_HEAP) {
-            pOut   = (void *) TI_memalign(DSPLIB_L2DATA_ALIGNMENT, bufParamsOut.dim_x * dataWidthOut);
-            pOutCn = (void *) malloc(bufParamsOut.dim_x * dataWidthOut);
+            pOut   = (void *) TI_memalign(DSPLIB_L2DATA_ALIGNMENT, bufParamsOut.dim_x * dataWidthOut * COMPLEX_FACTOR);
+            pOutCn = (void *) malloc(bufParamsOut.dim_x * dataWidthOut * COMPLEX_FACTOR);
          }
          else if (currPrm.outputDataLocation == DSPLIB_TEST_OUTPUT_MSMC) {
 #if defined(__C7504__) || defined(__C7524__)
-            pOut = (void *) TI_memalign(DSPLIB_L2DATA_ALIGNMENT, bufParamsOut.dim_x * dataWidthOut);
+            pOut = (void *) TI_memalign(DSPLIB_L2DATA_ALIGNMENT, bufParamsOut.dim_x * dataWidthOut * COMPLEX_FACTOR);
 #else
             pOut              = (void *) msmcBuffer;
 #endif
@@ -141,7 +151,7 @@ int DSPLIB_dotprod_d(uint32_t *pProfile, uint8_t LevelOfFeedback)
          }
          else {
 #if defined(__C7504__) || defined(__C7524__)
-            pOut = (void *) TI_memalign(DSPLIB_L2DATA_ALIGNMENT, bufParamsOut.dim_x * dataWidthOut);
+            pOut = (void *) TI_memalign(DSPLIB_L2DATA_ALIGNMENT, bufParamsOut.dim_x * dataWidthOut * COMPLEX_FACTOR);
 #else
             pOut              = (void *) msmcBuffer;
 #endif
@@ -164,12 +174,42 @@ int DSPLIB_dotprod_d(uint32_t *pProfile, uint8_t LevelOfFeedback)
                TI_fillBuffer_float(prm[tpi].testPattern, 0, pIn2, prm[tpi].staticIn1, bufParamsIn.dim_x, 1, 0,
                                    DSPLIB_sizeof(currPrm.dataType), testPatternString);
             }
+            else if (currPrm.dataType == DSPLIB_CFLOAT32 || currPrm.dataType == DSPLIB_CFLOAT64) {
+               /* For complex types: treat as 2x real scalars (re, im interleaved).
+                * width = dim_x * COMPLEX_FACTOR * 2 (each complex = 2 floats/doubles),
+                * elementSize = component width (4 for cfloat, 8 for cdouble).        */
+               uint8_t componentSize = DSPLIB_sizeof(currPrm.dataType) / 2;
+               TI_fillBuffer_float_bounded(prm[tpi].testPattern, 0, pIn1, prm[tpi].staticIn0,
+                                           bufParamsIn.dim_x * COMPLEX_FACTOR * 2, 1, 0, componentSize,
+                                           testPatternString);
+               TI_fillBuffer_float_bounded(prm[tpi].testPattern, 0, pIn2, prm[tpi].staticIn1,
+                                           bufParamsIn.dim_x * COMPLEX_FACTOR * 2, 1, 0, componentSize,
+                                           testPatternString);
+            }
             else {
-               TI_fillBuffer(prm[tpi].testPattern, (uint8_t) 255, pIn1, prm[tpi].staticIn0, bufParamsIn.dim_x, 1, 0,
-                             DSPLIB_sizeof(currPrm.dataType), testPatternString);
+               TI_fillBuffer(prm[tpi].testPattern, (uint8_t) 255, pIn1, prm[tpi].staticIn0,
+                             bufParamsIn.dim_x * COMPLEX_FACTOR, 1, 0, DSPLIB_sizeof(currPrm.dataType),
+                             testPatternString);
 
-               TI_fillBuffer(prm[tpi].testPattern, (uint8_t) 255, pIn2, prm[tpi].staticIn1, bufParamsIn.dim_x, 1, 0,
-                             DSPLIB_sizeof(currPrm.dataType), testPatternString);
+               TI_fillBuffer(prm[tpi].testPattern, (uint8_t) 255, pIn2, prm[tpi].staticIn1,
+                             bufParamsIn.dim_x * COMPLEX_FACTOR, 1, 0, DSPLIB_sizeof(currPrm.dataType),
+                             testPatternString);
+
+               if (currPrm.dataType == DSPLIB_CINT16 && prm[tpi].testPattern != STATIC) {
+                  /* Scale random cint16 inputs down by 2^k >= sqrt(2N) so the Q15 sum cannot saturate;
+                   * otherwise ci (lane-wise saturating adds) and cn (exact sum) can legitimately differ. */
+                  int32_t  k = 0;
+                  int32_t  n;
+                  int16_t *p1 = (int16_t *) pIn1;
+                  int16_t *p2 = (int16_t *) pIn2;
+                  while ((1 << (2 * k)) < 2 * (int32_t) bufParamsIn.dim_x) {
+                     k++;
+                  }
+                  for (n = 0; n < (int32_t) (bufParamsIn.dim_x * COMPLEX_FACTOR); n++) {
+                     p1[n] >>= k;
+                     p2[n] >>= k;
+                  }
+               }
             }
 
 #if DSPLIB_DEBUGPRINT
@@ -218,7 +258,7 @@ int DSPLIB_dotprod_d(uint32_t *pProfile, uint8_t LevelOfFeedback)
             // get output to L1D
             int16_t outSum   = 0;
             int8_t *pOutTemp = (int8_t *) pOut; // treat output as bytes to be data type agnostic
-            for (k = 0; k < bufParamsOut.dim_x; k++) {
+            for (k = 0; k < bufParamsOut.dim_x * COMPLEX_FACTOR; k++) {
                outSum += *pOutTemp;
                pOutTemp++;
             }
@@ -260,6 +300,16 @@ int DSPLIB_dotprod_d(uint32_t *pProfile, uint8_t LevelOfFeedback)
                    TI_compare_mem_2D_float((void *) pOut, (void *) pOutCn, 0.001, (double) powf(2, -10),
                                            bufParamsOut.dim_x, 1, 0, DSPLIB_sizeof(bufParamsOut.data_type));
             }
+            else if (bufParamsOut.data_type == DSPLIB_CFLOAT32 || bufParamsOut.data_type == DSPLIB_CFLOAT64) {
+               status_nat_vs_opt = TI_compare_mem_2D_float((void *) pOut, (void *) pOutCn, 0.001, (double) powf(2, -10),
+                                                           bufParamsOut.dim_x * COMPLEX_FACTOR, 1, 0,
+                                                           DSPLIB_sizeof(bufParamsOut.data_type) / COMPLEX_FACTOR);
+            }
+            else if (COMPLEX_FACTOR == 2) {
+               status_nat_vs_opt =
+                   TI_compare_mem_2D((void *) pOut, (void *) pOutCn, 0, 0, bufParamsOut.dim_x * COMPLEX_FACTOR, 1, 0,
+                                     DSPLIB_sizeof(bufParamsOut.data_type) / COMPLEX_FACTOR);
+            }
             else {
                status_nat_vs_opt = TI_compare_mem_2D((void *) pOut, (void *) pOutCn, 0, 0, bufParamsOut.dim_x, 1, 0,
                                                      DSPLIB_sizeof(bufParamsOut.data_type));
@@ -280,6 +330,16 @@ int DSPLIB_dotprod_d(uint32_t *pProfile, uint8_t LevelOfFeedback)
                   status_ref_vs_opt =
                       TI_compare_mem_2D_float((void *) currPrm.staticOut, (void *) pOut, 0.001, (double) powf(2, -10),
                                               1, 1, 0, DSPLIB_sizeof(bufParamsOut.data_type));
+               }
+               else if (bufParamsOut.data_type == DSPLIB_CFLOAT32 || bufParamsOut.data_type == DSPLIB_CFLOAT64) {
+                  status_ref_vs_opt = TI_compare_mem_2D_float((void *) currPrm.staticOut, (void *) pOut, 0.001,
+                                                              (double) powf(2, -10), 1 * COMPLEX_FACTOR, 1, 0,
+                                                              DSPLIB_sizeof(bufParamsOut.data_type) / COMPLEX_FACTOR);
+               }
+               else if (COMPLEX_FACTOR == 2) {
+                  status_ref_vs_opt = TI_compare_mem_2D((void *) currPrm.staticOut, (void *) pOut, 2, 65535,
+                                                        bufParamsOut.dim_x * COMPLEX_FACTOR, 1, 0,
+                                                        DSPLIB_sizeof(bufParamsOut.data_type) / COMPLEX_FACTOR);
                }
                else {
                   status_ref_vs_opt =
@@ -337,7 +397,14 @@ int DSPLIB_dotprod_d(uint32_t *pProfile, uint8_t LevelOfFeedback)
             //         ((DSPLIB_F32) cycles[TI_PROFILE_KERNEL_OPT]) / ((DSPLIB_F32) archCycles), !currentTestFail);
 #endif // #if ( !defined(RTL_TEST) && !defined(QT_TEST) && !defined(EVM_TEST))
 
-            TI_profile_add_test(testNum++, currPrm.dataSize, 0, 0, currentTestFail, desc);
+            if (COMPLEX_FACTOR == 2) {
+               DSPLIB_dotprod_perfEst(handle, &archCycles, &estCycles);
+            }
+            else {
+               archCycles = 0;
+               estCycles  = 0;
+            }
+            TI_profile_add_test(testNum++, currPrm.dataSize, archCycles, estCycles, currentTestFail, desc);
          }
          else {
             sprintf(desc, "Data size=%d", currPrm.dataSize);
@@ -511,6 +578,50 @@ int coverage_test_main()
    status_init            = DSPLIB_dotprod_init_checkParams(handle, &bufParamsIn, &bufParamsOut, &kerInitArgs);
 
    currentTestFail = (status_init != DSPLIB_SUCCESS);
+   fail            = ((fail == 1) || currentTestFail == 1) ? 1 : 0;
+   sprintf(desc, "%s", "COVERAGE TEST");
+   TI_profile_add_test(testNum, 0, 0, 0, currentTestFail, desc);
+   testNum++;
+
+   /* CASE 1012 - Branch coverage case: complex types accepted */
+   bufParamsIn.data_type  = DSPLIB_CFLOAT32;
+   bufParamsOut.data_type = DSPLIB_CFLOAT32;
+   status_init            = DSPLIB_dotprod_init_checkParams(handle, &bufParamsIn, &bufParamsOut, &kerInitArgs);
+
+   currentTestFail = (status_init != DSPLIB_SUCCESS);
+   fail            = ((fail == 1) || currentTestFail == 1) ? 1 : 0;
+   sprintf(desc, "%s", "COVERAGE TEST");
+   TI_profile_add_test(testNum, 0, 0, 0, currentTestFail, desc);
+   testNum++;
+
+   /* CASE 1013 - Branch coverage case: complex types accepted */
+   bufParamsIn.data_type  = DSPLIB_CINT32;
+   bufParamsOut.data_type = DSPLIB_CINT32;
+   status_init            = DSPLIB_dotprod_init_checkParams(handle, &bufParamsIn, &bufParamsOut, &kerInitArgs);
+
+   currentTestFail = (status_init != DSPLIB_SUCCESS);
+   fail            = ((fail == 1) || currentTestFail == 1) ? 1 : 0;
+   sprintf(desc, "%s", "COVERAGE TEST");
+   TI_profile_add_test(testNum, 0, 0, 0, currentTestFail, desc);
+   testNum++;
+
+   /* CASE 1014 - Branch coverage case: complex types accepted */
+   bufParamsIn.data_type  = DSPLIB_CINT16;
+   bufParamsOut.data_type = DSPLIB_CINT16;
+   status_init            = DSPLIB_dotprod_init_checkParams(handle, &bufParamsIn, &bufParamsOut, &kerInitArgs);
+
+   currentTestFail = (status_init != DSPLIB_SUCCESS);
+   fail            = ((fail == 1) || currentTestFail == 1) ? 1 : 0;
+   sprintf(desc, "%s", "COVERAGE TEST");
+   TI_profile_add_test(testNum, 0, 0, 0, currentTestFail, desc);
+   testNum++;
+
+   /* CASE 1015 - Input/output type mismatch case */
+   bufParamsIn.data_type  = DSPLIB_CFLOAT32;
+   bufParamsOut.data_type = DSPLIB_CINT32;
+   status_init            = DSPLIB_dotprod_init_checkParams(handle, &bufParamsIn, &bufParamsOut, &kerInitArgs);
+
+   currentTestFail = (status_init != DSPLIB_ERR_INVALID_TYPE);
    fail            = ((fail == 1) || currentTestFail == 1) ? 1 : 0;
    sprintf(desc, "%s", "COVERAGE TEST");
    TI_profile_add_test(testNum, 0, 0, 0, currentTestFail, desc);
