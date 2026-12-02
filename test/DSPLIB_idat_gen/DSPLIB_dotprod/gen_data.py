@@ -7,6 +7,7 @@ from subprocess import call
 from sys import platform
 
 import sys
+import math
 import numpy as np
 import csv
 
@@ -34,6 +35,7 @@ def gen_testCaseParams(testParamsFile, currPrm):
     demoCase = currPrm["demoCase"]
     numReps = currPrm["numReps"]
     outputDataLocation = currPrm["outputDataLocation"]
+    conjugateA = int(currPrm.get("conjugateA", "0"))
 
     if testType == "STATIC":
         in0 = "staticRefIn0Case" + testId
@@ -65,6 +67,7 @@ def gen_testCaseParams(testParamsFile, currPrm):
     idatFile.write("%s, // Output data length \n" % ((1)))
     idatFile.write("%s, // Output data location \n" % (outputDataLocation))
     idatFile.write("%d, // number of reps. \n" % (int(numReps)))
+    idatFile.write("%d, // conjugate A (1 = a^H * b, 0 = a * b) \n" % (conjugateA))
     idatFile.write("%d, // test ID\n" % int(testId))
     idatFile.write("},\n")
     idatFile.write("#endif")
@@ -129,6 +132,199 @@ def process_test_case(testCase):
     return testCase
 
 
+def gen_complex_test_case_header_file(testCase):
+    """Generate test case and write out input, filter, and output tensor
+    into a header file usable in C/C++ code.
+
+    Args:
+        param1 (:obj: dict): A dict object with all the test case
+        parameters
+
+    Returns:
+        [int int]: Minimum and maximum value in output feature tensor
+
+    """
+
+    ##############################
+    # Get test parameter of case #
+    ##############################
+
+    testId = testCase["ID"]
+    length = testCase["length"] * 2  # complex samples (re, im interleaved)
+    dTypeIn0 = testCase["dTypeIn0"]
+    dTypeOut = testCase["dTypeOut"]
+    conjugateA = int(testCase.get("conjugateA", "0"))
+
+    if dTypeIn0 == "int8_t" or dTypeIn0 == "uint8_t":
+        bits = 8
+    elif dTypeIn0 == "int16_t" or dTypeIn0 == "uint16_t" or dTypeIn0 == "cshort":
+        bits = 16
+    elif dTypeIn0 == "int32_t" or dTypeIn0 == "uint32_t" or dTypeIn0 == "cint":
+        bits = 32
+    elif dTypeIn0 == "cfloat":
+        bits = 32
+    else:
+        bits = 64
+
+    print("bits =", bits)
+        # For floating point types, use a reasonable range instead of bit-based calculation
+    if dTypeIn0 == "float" or dTypeIn0 == "double":
+        minVal = -1.0
+        maxVal = 1.0
+    else:
+        # unsigned integer
+        if dTypeIn0[0] == "u":
+            minVal = 0
+            maxVal = (2 ** bits) - 1
+        else:
+            minVal = -(2 ** (bits - 1))
+            maxVal = 2 ** (bits - 1) - 1
+    if dTypeIn0 == "cint" or dTypeIn0 == "cshort":
+        # Bound inputs so no partial sum can overflow int32 (keeps the kernel's
+        # lane-wise saturating accumulation identical to exact accumulation).
+        # |Q31 product component| <= 2*A^2/2^31, sum over N <= N*2*A^2/2^31 < 2^31
+        # => A <= 2^(bits-1) / sqrt(2N)   (same bound for Q15 / cshort)
+        nSamples = int(testCase["length"])
+        bound = int(2 ** (bits - 1) / math.sqrt(2 * nSamples)) - 1
+        minVal = -bound
+        maxVal = bound
+    print("min = :", minVal, " max = :", maxVal)
+    if dTypeIn0 == "int8_t":
+        in0 = np.random.uniform(low=minVal, high=maxVal, size=(length,)).astype("int8")
+        in1 = np.random.uniform(low=minVal, high=maxVal, size=(length,)).astype("int8")
+    elif dTypeIn0 == "int16_t" or dTypeIn0 == "cshort":
+        in0 = np.random.uniform(low=minVal, high=maxVal, size=(length,)).astype("int16")
+        in1 = np.random.uniform(low=minVal, high=maxVal, size=(length,)).astype("int16")
+    elif dTypeIn0 == "int32_t" or dTypeIn0 == "cint":
+        in0 = np.random.uniform(low=minVal, high=maxVal, size=(length,)).astype("int32")
+        in1 = np.random.uniform(low=minVal, high=maxVal, size=(length,)).astype("int32")
+    elif dTypeIn0 == "int64_t":
+        in0 = np.random.uniform(low=minVal, high=maxVal, size=(length,)).astype("int64")
+        in1 = np.random.uniform(low=minVal, high=maxVal, size=(length,)).astype("int64")
+    elif dTypeIn0 == "uint8_t":
+        in0 = np.random.uniform(low=minVal, high=maxVal, size=(length,)).astype("uint8")
+        in1 = np.random.uniform(low=minVal, high=maxVal, size=(length,)).astype("uint8")
+    elif dTypeIn0 == "uint16_t":
+        in0 = np.random.uniform(low=minVal, high=maxVal, size=(length,)).astype(
+            "uint16"
+        )
+        in1 = np.random.uniform(low=minVal, high=maxVal, size=(length,)).astype(
+            "uint16"
+        )
+    elif dTypeIn0 == "uint32_t":
+        in0 = np.random.uniform(low=minVal, high=maxVal, size=(length,)).astype(
+            "uint32"
+        )
+        in1 = np.random.uniform(low=minVal, high=maxVal, size=(length,)).astype(
+            "uint32"
+        )
+    elif dTypeIn0 == "uint64_t":
+        in0 = np.random.uniform(low=minVal, high=maxVal, size=(length,)).astype(
+            "uint64"
+        )
+        in1 = np.random.uniform(low=minVal, high=maxVal, size=(length,)).astype(
+            "uint64"
+        )
+    elif dTypeIn0 == "cfloat":
+        in0 = np.random.uniform(low=minVal, high=maxVal, size=(length,)).astype("float")
+        in1 = np.random.uniform(low=minVal, high=maxVal, size=(length,)).astype("float")
+    elif dTypeIn0 == "double":
+        in0 = np.random.uniform(low=minVal, high=maxVal, size=(length,)).astype(
+            "double"
+        )
+        in1 = np.random.uniform(low=minVal, high=maxVal, size=(length,)).astype(
+            "double"
+        )
+
+    # generate output
+    # The input two input vectors should be casted in order to get the correct out from the multiplication process.
+    pType = ""
+    if dTypeOut == "int16_t":
+        pType = "int16"
+    elif dTypeOut == "int32_t":
+        pType = "int32"
+    elif dTypeOut == "int64_t":
+        pType = "int64"
+    elif dTypeOut == "uint16_t":
+        pType = "uint16"
+    elif dTypeOut == "uint32_t":
+        pType = "uint32"
+    elif dTypeOut == "uint64_t":
+        pType = "uint64"
+    elif dTypeOut == "cfloat":
+        pType = "float"
+    elif dTypeOut == "cint":
+        pType = "int32"
+    elif dTypeOut == "cshort":
+        pType = "int16"
+    elif dTypeOut == "double":
+        pType = "double"
+
+    if dTypeIn0 == "cint":
+        # Mirror the kernel: Q31 multiply with per-product rounding
+        # (VCCMPYR1WW), 64-bit accumulation, then saturation to int32.
+        ra = in0[::2].astype(np.int64)
+        ia = in0[1::2].astype(np.int64)
+        rb = in1[::2].astype(np.int64)
+        ib = in1[1::2].astype(np.int64)
+        rnd = 1 << 30
+        if conjugateA:
+            pr = (ra * rb + ia * ib + rnd) >> 31
+            pi = (ra * ib - ia * rb + rnd) >> 31
+        else:
+            pr = (ra * rb - ia * ib + rnd) >> 31
+            pi = (ra * ib + ia * rb + rnd) >> 31
+        out = np.clip(
+            np.array([pr.sum(), pi.sum()], dtype=np.int64), -(2**31), 2**31 - 1
+        ).astype(np.int32)
+        headerFileName = "staticRefCase" + str(testId) + ".h"
+        file_io.write_header_file(in0, in1, out, testCase, headerFileName)
+        return [np.min(out), np.max(out)]
+
+    if dTypeIn0 == "cshort":
+        # Mirror the kernel: Q15 multiply with per-product rounding
+        # (VCMPYR1HH / VCCMPYR1HH), wide accumulation, then saturation to int16.
+        ra = in0[::2].astype(np.int64)
+        ia = in0[1::2].astype(np.int64)
+        rb = in1[::2].astype(np.int64)
+        ib = in1[1::2].astype(np.int64)
+        rnd = 1 << 14
+        if conjugateA:
+            pr = (ra * rb + ia * ib + rnd) >> 15
+            pi = (ra * ib - ia * rb + rnd) >> 15
+        else:
+            pr = (ra * rb - ia * ib + rnd) >> 15
+            pi = (ra * ib + ia * rb + rnd) >> 15
+        out = np.clip(
+            np.array([pr.sum(), pi.sum()], dtype=np.int64), -(2**15), 2**15 - 1
+        ).astype(np.int16)
+        headerFileName = "staticRefCase" + str(testId) + ".h"
+        file_io.write_header_file(in0, in1, out, testCase, headerFileName)
+        return [np.min(out), np.max(out)]
+
+    real_a = in0[::2].astype(pType)
+    imag_a = in0[1::2].astype(pType)
+    real_b = in1[::2].astype(pType)
+    imag_b = in1[1::2].astype(pType)
+    out = np.zeros((2), dtype=pType)
+    if conjugateA:
+        # Hermitian inner product: a^H * b = sum(conj(a_i) * b_i)
+        # conj(a) = (real_a, -imag_a), so:
+        #   real part: sum(real_a * real_b + imag_a * imag_b)
+        #   imag part: sum(real_a * imag_b - imag_a * real_b)
+        out[0] = sum(real_a * real_b + imag_a * imag_b)
+        out[1] = sum(real_a * imag_b - imag_a * real_b)
+    else:
+        # Bilinear dot product: a * b = sum(a_i * b_i)
+        out[0] = sum(real_a * real_b - imag_a * imag_b)
+        out[1] = sum(real_a * imag_b + imag_a * real_b)
+
+    headerFileName = "staticRefCase" + str(testId) + ".h"
+    file_io.write_header_file(in0, in1, out, testCase, headerFileName)
+
+    return [np.min(out), np.max(out)]
+
+
 def gen_test_case_header_file(testCase):
     """Generate test case and write out input, filter, and output tensor
     into a header file usable in C/C++ code.
@@ -145,6 +341,9 @@ def gen_test_case_header_file(testCase):
     ##############################
     # Get test parameter of case #
     ##############################
+
+    if testCase["dTypeIn0"] in ("cfloat", "cint", "cshort"):
+        return gen_complex_test_case_header_file(testCase)
 
     testId = testCase["ID"]
     length = testCase["length"]
@@ -231,10 +430,9 @@ def gen_test_case_header_file(testCase):
     elif dTypeOut == "uint32_t":
         out = sum((in0.astype("uint32") * in1.astype("uint32")))
     elif dTypeOut == "uint64_t":
-        # if dTypeIn0 == "uint16_t":
-        out = sum(in0.astype("uint32") * in1.astype("uint32"))
-        # else:
-        # out = sum(in0* in1).astype("uint64")
+        # Accumulate in 64 bits: a uint32 accumulator wraps for uint32 inputs
+        # and no longer matches the exact uint64 result of the kernel.
+        out = sum(in0.astype("uint64") * in1.astype("uint64"))
     elif dTypeOut == "float":
         out = sum((in0.astype("float") * in1.astype("float")))
     elif dTypeOut == "double":
@@ -249,8 +447,7 @@ def gen_test_case_header_file(testCase):
 # CSV file with paratmeters for all test cases
 testCasesCsvFile = "test_cases_list.csv"
 testIdList = []  # list of test IDs that we want to generate test data
-testIdList += range(1, 85)
-# testIdList = [7,8]
+testIdList += range(1, 999)
 
 
 myArgs = DSPLIB_utils.getCmdLineArgs()

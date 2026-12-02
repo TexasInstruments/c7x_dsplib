@@ -26,6 +26,17 @@ def write_header_file(in0, in1, out, testCase, headerFileName):
     dTypeIn0 = testCase["dTypeIn0"]
     dTypeOut = testCase["dTypeOut"]
 
+    # Complex types are stored as interleaved (re, im) pairs of the real
+    # component type; the output is a single complex value (2 elements).
+    cplxMap = {"cfloat": "float", "cint": "int32_t", "cshort": "int16_t"}
+    isComplex = dTypeIn0 in cplxMap
+    outLength = 1
+    if isComplex:
+        length = length * 2
+        outLength = 2
+        dTypeIn0 = cplxMap[dTypeIn0]
+        dTypeOut = cplxMap.get(dTypeOut, dTypeOut)
+
     attributesIn0 = '__attribute__((section(".staticData"))) static '
     attributesIn1 = '__attribute__((section(".staticData"))) static '
     attributesOut = '__attribute__((section(".staticData"))) static '
@@ -62,8 +73,11 @@ def write_header_file(in0, in1, out, testCase, headerFileName):
             attributesOut,
             dTypeOut + " " + "staticRefOutCase" + str(testId) + "[]=\n",
         )
-        # for dimX in range(0, length):
-        print("{:>2}".format(out), file=f, end="")
+        if isComplex:
+            for dimX in range(0, outLength):
+                print("{:>2}".format(out[dimX]), file=f, end=", ")
+        else:
+            print("{:>2}".format(out), file=f, end="")
         f.write("\n};")
         f.write("\n\n")
         f.close()

@@ -159,6 +159,9 @@ This section contains tables that depict the expected performance numbers for th
 \subsection DSPLIB_minerror DSPLIB_minerror
 \htmlinclude ./html/DSPLIB_minerror_performance_c7120.html
 
+\subsection DSPLIB_complex_dotprod DSPLIB_complex_dotprod
+\htmlinclude ./html/DSPLIB_complex_dotprod_performance_c7120.html
+
 \subsection DSPLIB_matMul DSPLIB_matMul
 C  = AxB, where C, A, and B are M×N, M×K, and K×N matrices, respectively
 

@@ -13,14 +13,40 @@ extern "C" {
 
 /*!
  * @defgroup DSPLIB_dotprod DSPLIB_dotprod
- * @brief Kernel calculates the dot product of 2 vectors. It supports the following datatypes:
- *          - int8, uint8, int16, uint16, int32, uint32, float, and double.
+ * @brief Kernel calculates the dot product of 2 vectors.
+ *          \f[
+ *              y = \sum_{i=0}^{N-1} a_i \cdot b_i
+ *          \f]
+ *          It supports the following datatypes:
+ *          - Real: int8, uint8, int16, uint16, int32, uint32, float, and double.
+ *          - Complex (interleaved \f$[\mathrm{re}_0, \mathrm{im}_0, \ldots, \mathrm{re}_{N-1}, \mathrm{im}_{N-1}]\f$,
+ *            output \f$[\mathrm{re}(y), \mathrm{im}(y)]\f$):
+ *            - cfloat (DSPLIB_CFLOAT32)
+ *            - cint32 (DSPLIB_CINT32), Q31 products rounded
+ *            - cint16 (DSPLIB_CINT16), Q15 products rounded
  *
  * @details
- *          - The kernel support computation of  a batch of several
- *            inputs in one kernel call.
  *          - The buffer used for providing input data may be required
  *            to be bigger than data size itself.
+ *
+ *          For complex types, when @ref DSPLIB_dotprod_InitArgs::conjugateA is
+ *          0 (default), the kernel computes the bilinear dot product:
+ *          \f[
+ *              y = \sum_{i=0}^{N-1} a_i \cdot b_i, \quad a_i, b_i, y \in \mathbb{C}
+ *          \f]
+ *          When @ref DSPLIB_dotprod_InitArgs::conjugateA is non-zero, the
+ *          kernel computes the Hermitian inner product (standard complex dot
+ *          product):
+ *          \f[
+ *              y = \mathbf{a}^H \mathbf{b} = \sum_{i=0}^{N-1} \bar{a}_i \cdot b_i
+ *          \f]
+ *          where \f$\bar{a}_i\f$ denotes the complex conjugate of \f$a_i\f$.
+ *
+ *          For fixed-point complex types each complex product is rounded to
+ *          Q31 (cint32) or Q15 (cint16) before accumulation:
+ *          \f[
+ *              p_i = \left\lfloor \frac{a_i b_i + 2^{Q-1}}{2^{Q}} \right\rfloor, \quad Q = 31 \text{ or } 15
+ *          \f]
  *
  * @ingroup  DSPLIB
  */
@@ -34,6 +60,11 @@ typedef struct {
    int8_t funcStyle;
    /*! @brief Size of input data                                              */
    uint32_t dataSize;
+   /*! @brief Complex types only (ignored for real types). When set to 1,
+    *         conjugates pIn1 before multiplication, computing the Hermitian
+    *         inner product a^H * b.  When 0 (default), computes the bilinear
+    *         dot product a * b with no conjugation.                          */
+   uint8_t conjugateA;
 } DSPLIB_dotprod_InitArgs;
 
 /*!
@@ -154,24 +185,20 @@ DSPLIB_STATUS DSPLIB_dotprod_exec_checkParams(DSPLIB_kernelHandle handle,
 DSPLIB_STATUS
 DSPLIB_dotprod_exec(DSPLIB_kernelHandle handle, void *restrict pIn1, void *restrict pIn2, void *restrict pOut);
 
-/*!
- *  @brief       This function checks the validity of the parameters passed to
- *               @ref DSPLIB_dotprod_exec function. This function
- *               is called with the same parameters as the
- *               @ref DSPLIB_dotprod_exec, and this function
- *               must be called before the
- *               @ref DSPLIB_dotprod_exec is called.
+/**
+ *  @brief        This funtion is called to calculate the arch cycles and
+ *                estimate cycles of the loop used in the execution kernel.
+ *                Only modelled for the complex datatypes (cfloat, cint, cshort).
  *
- *  @param [in]  handle      : Active handle to the kernel
- *  @param [in]  pIn         : Pointer to buffer holding the input data
- *  @param [in]  pFilter     : Pointer to buffer holding the input data
- *  @param [out] pOut        : Pointer to buffer holding the output matrix
+ *  @param [in]  handle         :  Active handle to the kernel
+ *  @param [out] archCycles     :  Arch cycles used in that particular kernel
+ *  @param [out] estCycles      :  Cycles estimated for that particular kernel
  *
- *  @return      Status value indicating success or failure. Refer to @ref
- * DSPLIB_STATUS.
+ *  @return      Void.
  *
  *  @remarks     None
  */
+void DSPLIB_dotprod_perfEst(DSPLIB_kernelHandle handle, uint64_t *archCycles, uint64_t *estCycles);
 
 /**@}*/
 

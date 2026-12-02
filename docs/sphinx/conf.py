@@ -163,6 +163,7 @@ _API_GROUP_ORDER = [
     ("Vector", [
         "DSPLIB_dotprod",
         "DSPLIB_dotp_sqr",
+        "DSPLIB_complex_dotprod",
         "DSPLIB_w_vec",
         "DSPLIB_bexp",
     ]),

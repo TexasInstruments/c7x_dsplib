@@ -27,7 +27,9 @@ DSPLIB_dotprod_init_checkParams(DSPLIB_kernelHandle            handle,
 
    if (status == DSPLIB_SUCCESS) {
       if ((bufParamsIn->data_type != DSPLIB_INT16) && (bufParamsIn->data_type != DSPLIB_INT32) &&
-          (bufParamsIn->data_type != DSPLIB_INT8) && (bufParamsIn->data_type != DSPLIB_FLOAT32)) {
+          (bufParamsIn->data_type != DSPLIB_INT8) && (bufParamsIn->data_type != DSPLIB_FLOAT32) &&
+          (bufParamsIn->data_type != DSPLIB_CFLOAT32) && (bufParamsIn->data_type != DSPLIB_CINT32) &&
+          (bufParamsIn->data_type != DSPLIB_CINT16)) {
          status = DSPLIB_ERR_INVALID_TYPE;
       }
       else if (bufParamsIn->data_type != bufParamsOut->data_type) {
@@ -73,7 +75,8 @@ DSPLIB_STATUS DSPLIB_dotprod_init(DSPLIB_kernelHandle            handle,
 #if DSPLIB_DEBUGPRINT
    printf("DSPLIB_DEBUGPRINT Enter DSPLIB_dotprod_init\n");
 #endif
-   pKerPrivArgs->blockSize = pKerInitArgs->dataSize;
+   pKerPrivArgs->blockSize  = pKerInitArgs->dataSize;
+   pKerPrivArgs->conjugateA = pKerInitArgs->conjugateA;
 
 #if DSPLIB_DEBUGPRINT
    printf("DSPLIB_DEBUGPRINT DSPLIB_dotprod_init pKerPrivArgs->blockSize %d "
@@ -105,6 +108,15 @@ DSPLIB_STATUS DSPLIB_dotprod_init(DSPLIB_kernelHandle            handle,
       }
       else if (bufParamsIn->data_type == DSPLIB_UINT32) {
          pKerPrivArgs->execute = DSPLIB_dotprod_exec_cn<uint32_t>;
+      }
+      else if (bufParamsIn->data_type == DSPLIB_CFLOAT32) {
+         pKerPrivArgs->execute = DSPLIB_dotprod_exec_cn<cfloat>;
+      }
+      else if (bufParamsIn->data_type == DSPLIB_CINT32) {
+         pKerPrivArgs->execute = DSPLIB_dotprod_exec_cn<cint>;
+      }
+      else if (bufParamsIn->data_type == DSPLIB_CINT16) {
+         pKerPrivArgs->execute = DSPLIB_dotprod_exec_cn<cshort>;
       }
       else {
          status = DSPLIB_ERR_INVALID_TYPE;
@@ -148,6 +160,21 @@ DSPLIB_STATUS DSPLIB_dotprod_init(DSPLIB_kernelHandle            handle,
       else if (bufParamsIn->data_type == DSPLIB_UINT32) {
          pKerPrivArgs->execute = DSPLIB_dotprod_exec_ci<uint32_t>;
          status                = DSPLIB_dotprod_init_ci<uint32_t>(handle, bufParamsIn, bufParamsOut, pKerInitArgs);
+      }
+      else if (bufParamsIn->data_type == DSPLIB_CFLOAT32) {
+         pKerPrivArgs->execute = (pKerInitArgs->conjugateA != 0) ? DSPLIB_dotprod_exec_ci_cplx<cfloat, true>
+                                                                 : DSPLIB_dotprod_exec_ci_cplx<cfloat, false>;
+         status                = DSPLIB_dotprod_init_ci_cplx<cfloat>(handle, bufParamsIn, bufParamsOut, pKerInitArgs);
+      }
+      else if (bufParamsIn->data_type == DSPLIB_CINT32) {
+         pKerPrivArgs->execute = (pKerInitArgs->conjugateA != 0) ? DSPLIB_dotprod_exec_ci_cplx<cint, true>
+                                                                 : DSPLIB_dotprod_exec_ci_cplx<cint, false>;
+         status                = DSPLIB_dotprod_init_ci_cplx<cint>(handle, bufParamsIn, bufParamsOut, pKerInitArgs);
+      }
+      else if (bufParamsIn->data_type == DSPLIB_CINT16) {
+         pKerPrivArgs->execute = (pKerInitArgs->conjugateA != 0) ? DSPLIB_dotprod_exec_ci_cplx<cshort, true>
+                                                                 : DSPLIB_dotprod_exec_ci_cplx<cshort, false>;
+         status                = DSPLIB_dotprod_init_ci_cplx<cshort>(handle, bufParamsIn, bufParamsOut, pKerInitArgs);
       }
       else {
          status = DSPLIB_ERR_INVALID_TYPE;

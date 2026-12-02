@@ -329,7 +329,7 @@ void TI_profile_skip_test(char *desc)
            "|%3d | Test vector data buffers do not fit in L2RAM heap (%6d "
            "bytes) test "
            "skipped |",
-           testId++, heapSize);
+           ++testId, heapSize);
    TI_test_print_string(TI_test_print_buffer);
    sprintf(TI_test_print_buffer, " %s\n", line[0]);
    TI_test_print_string(TI_test_print_buffer);

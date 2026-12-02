@@ -61,8 +61,9 @@ reference implementation under `test/DSPLIB_idat_gen/DSPLIB_<kernel>/` for test 
 ### Vector
 | Kernel | Description |
 |--------|-------------|
-| `DSPLIB_dotprod` | Dot product |
+| `DSPLIB_dotprod` | Dot product (real and complex, optional conjugation of first input for complex) |
 | `DSPLIB_dotp_sqr` | Dot product of squared elements |
+| `DSPLIB_complex_dotprod` | Complex dot product (optional conjugation of first input) |
 | `DSPLIB_w_vec` | Weighted vector sum |
 | `DSPLIB_bexp` | Block exponent (normalize) |
 | `DSPLIB_cmplx_mag` | Magnitude sqrt(re^2 + im^2) of native complex samples (CFLOAT32 to FLOAT32, CFLOAT64 to FLOAT64) |

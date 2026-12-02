@@ -45,8 +45,9 @@ int main(void)
    bufParamsOut.data_type = DSPLIB_FLOAT32;
    bufParamsOut.dim_x     = size_out;
 
-   kerInitArgs.dataSize  = size_in;
-   kerInitArgs.funcStyle = DSPLIB_FUNCTION_OPTIMIZED;
+   kerInitArgs.dataSize   = size_in;
+   kerInitArgs.funcStyle  = DSPLIB_FUNCTION_OPTIMIZED;
+   kerInitArgs.conjugateA = 0; // only used by complex types
 
    status = DSPLIB_SUCCESS;
 
@@ -75,6 +76,39 @@ int main(void)
    }
    printf("---------------------------------\n");
    printf("Dotprod of Vec0.Vec1= %10g\n", out[0]);
+
+   /**************************************************************************/
+   /* Complex dot product (cfloat, interleaved re/im), with conjugation      */
+   /**************************************************************************/
+
+   // a = [1+2j, 3-1j, -2+0.5j, 0+1j],  b = [2-1j, 1+1j, 4+0j, -1-2j]
+   float cin0[] = {1.f, 2.f, 3.f, -1.f, -2.f, 0.5f, 0.f, 1.f};
+   float cin1[] = {2.f, -1.f, 1.f, 1.f, 4.f, 0.f, -1.f, -2.f};
+   float cout[] = {0.f, 0.f};
+
+   uint32_t size_cplx = 4;
+
+   bufParamsIn.data_type  = DSPLIB_CFLOAT32;
+   bufParamsIn.dim_x      = size_cplx;
+   bufParamsOut.data_type = DSPLIB_CFLOAT32;
+   bufParamsOut.dim_x     = 1;
+
+   kerInitArgs.dataSize   = size_cplx;
+   kerInitArgs.funcStyle  = DSPLIB_FUNCTION_OPTIMIZED;
+   kerInitArgs.conjugateA = 1; // Hermitian inner product: sum(conj(a) * b)
+
+   status = DSPLIB_dotprod_init_checkParams(handle, &bufParamsIn, &bufParamsOut, &kerInitArgs);
+   if (status == DSPLIB_SUCCESS)
+      status = DSPLIB_dotprod_init(handle, &bufParamsIn, &bufParamsOut, &kerInitArgs);
+   if (status == DSPLIB_SUCCESS)
+      status = DSPLIB_dotprod_exec_checkParams(handle, cin0, cin1, cout);
+   if (status == DSPLIB_SUCCESS)
+      status = DSPLIB_dotprod_exec(handle, cin0, cin1, cout);
+
+   printf("---------------------------------\n");
+   printf("Complex a^H.b = %g %+gj (expected -8 -2j)\n", cout[0], cout[1]);
+
+   free(handle);
 
    return 0;
 }
