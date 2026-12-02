@@ -65,6 +65,7 @@ reference implementation under `test/DSPLIB_idat_gen/DSPLIB_<kernel>/` for test 
 | `DSPLIB_dotp_sqr` | Dot product of squared elements |
 | `DSPLIB_w_vec` | Weighted vector sum |
 | `DSPLIB_bexp` | Block exponent (normalize) |
+| `DSPLIB_cmplx_mag` | Magnitude sqrt(re^2 + im^2) of native complex samples (CFLOAT32 to FLOAT32, CFLOAT64 to FLOAT64) |
 
 ### Comparison & Search
 | Kernel | Description |

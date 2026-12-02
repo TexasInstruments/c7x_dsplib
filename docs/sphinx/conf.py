@@ -157,6 +157,7 @@ _API_GROUP_ORDER = [
         "DSPLIB_negate",
         "DSPLIB_sqr",
         "DSPLIB_sqrAdd",
+        "DSPLIB_cmplx_mag",
         "DSPLIB_recip",
     ]),
     ("Vector", [
