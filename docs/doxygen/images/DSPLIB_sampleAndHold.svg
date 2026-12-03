@@ -1,0 +1,122 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="660" viewBox="0 0 1240 660" font-family="Segoe UI, Arial, sans-serif">
+  <rect width="1240" height="660" fill="#ffffff"/>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="7" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L8,3 L0,6 Z" fill="#475569"/>
+    </marker>
+  </defs>
+
+  <text x="620" y="34" text-anchor="middle" font-size="22" font-weight="700" fill="#0f172a">sampleAndHold: block diagram</text>
+
+  <!-- Input -->
+  <rect x="30" y="60" width="200" height="80" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+  <text x="130" y="90" text-anchor="middle" font-size="15" font-weight="700" fill="#92400e">Input In</text>
+  <text x="130" y="112" text-anchor="middle" font-size="12" fill="#92400e">C channels &#215; N samples</text>
+  <text x="130" y="129" text-anchor="middle" font-size="12" fill="#92400e">(same data type as Out)</text>
+
+  <!-- Trigger -->
+  <rect x="30" y="200" width="200" height="80" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+  <text x="130" y="230" text-anchor="middle" font-size="15" font-weight="700" fill="#92400e">Trigger Trig</text>
+  <text x="130" y="252" text-anchor="middle" font-size="12" fill="#92400e">int32, 1 or C channels</text>
+  <text x="130" y="269" text-anchor="middle" font-size="12" fill="#92400e">&#215; 1 or N samples</text>
+
+  <line x1="230" y1="240" x2="268" y2="240" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- Decision -->
+  <rect x="270" y="190" width="210" height="100" rx="10" fill="#ccfbf1" stroke="#0d9488" stroke-width="2"/>
+  <text x="375" y="220" text-anchor="middle" font-size="15" font-weight="700" fill="#115e59">Trigger nonzero?</text>
+  <text x="375" y="244" text-anchor="middle" font-size="12.5" fill="#134e4a">for every channel c</text>
+  <text x="375" y="262" text-anchor="middle" font-size="12.5" fill="#134e4a">and every sample n</text>
+  <text x="375" y="279" text-anchor="middle" font-size="11.5" fill="#64748b">negative values count as nonzero</text>
+
+  <!-- Take -->
+  <line x1="230" y1="100" x2="538" y2="100" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+  <rect x="540" y="60" width="230" height="80" rx="10" fill="#ccfbf1" stroke="#0d9488" stroke-width="2"/>
+  <text x="655" y="90" text-anchor="middle" font-size="15" font-weight="700" fill="#115e59">Take</text>
+  <text x="655" y="114" text-anchor="middle" font-size="12.5" fill="#134e4a">held[c] = In[c][n]</text>
+  <path d="M 480 220 H 655 V 142" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="560" y="212" text-anchor="middle" font-size="12.5" font-weight="700" fill="#115e59">yes</text>
+
+  <!-- Hold -->
+  <rect x="540" y="340" width="230" height="80" rx="10" fill="#ccfbf1" stroke="#0d9488" stroke-width="2"/>
+  <text x="655" y="370" text-anchor="middle" font-size="15" font-weight="700" fill="#115e59">Hold</text>
+  <text x="655" y="394" text-anchor="middle" font-size="12.5" fill="#134e4a">held[c] stays unchanged</text>
+  <path d="M 480 260 H 655 V 338" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="560" y="280" text-anchor="middle" font-size="12.5" font-weight="700" fill="#115e59">no</text>
+
+  <!-- Held value -->
+  <rect x="830" y="185" width="190" height="110" rx="10" fill="#fee2e2" stroke="#b91c1c" stroke-width="2"/>
+  <text x="925" y="215" text-anchor="middle" font-size="15" font-weight="700" fill="#991b1b">held[c]</text>
+  <text x="925" y="238" text-anchor="middle" font-size="12" fill="#991b1b">one value per channel</text>
+  <text x="925" y="256" text-anchor="middle" font-size="12" fill="#991b1b">0 after init</text>
+  <text x="925" y="274" text-anchor="middle" font-size="12" fill="#991b1b">carried to the next call</text>
+  <path d="M 770 100 H 925 V 183" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+  <path d="M 770 380 H 925 V 297" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <line x1="1020" y1="240" x2="1048" y2="240" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- Output -->
+  <rect x="1050" y="200" width="160" height="80" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+  <text x="1130" y="230" text-anchor="middle" font-size="15" font-weight="700" fill="#92400e">Output Out</text>
+  <text x="1130" y="252" text-anchor="middle" font-size="12" fill="#92400e">Out[c][n] = held[c]</text>
+  <text x="1130" y="269" text-anchor="middle" font-size="12" fill="#92400e">C channels &#215; N samples</text>
+
+  <!-- Trigger shapes -->
+  <text x="30" y="470" font-size="14" font-weight="700" fill="#64748b">Trigger shape: which trigger value a sample uses</text>
+  <line x1="30" y1="478" x2="580" y2="478" stroke="#cbd5e1" stroke-width="1"/>
+  <g font-size="13" fill="#0f172a">
+    <text x="30" y="502" font-weight="700">channels &#215; samples</text>
+    <text x="200" y="502" font-weight="700">Meaning</text>
+    <text x="30" y="528">1 &#215; N</text>
+    <text x="200" y="528">one trigger for all channels, new value every sample</text>
+    <text x="30" y="554">C &#215; N</text>
+    <text x="200" y="554">own trigger per channel, new value every sample</text>
+    <text x="30" y="580">1 &#215; 1</text>
+    <text x="200" y="580">one value for all channels and the whole block</text>
+    <text x="30" y="606">C &#215; 1</text>
+    <text x="200" y="606">own value per channel for the whole block</text>
+  </g>
+
+  <!-- Example -->
+  <text x="640" y="470" font-size="14" font-weight="700" fill="#64748b">Example: one channel, held = 99 from the previous call</text>
+  <line x1="640" y1="478" x2="1210" y2="478" stroke="#cbd5e1" stroke-width="1"/>
+  <g font-family="Consolas, Menlo, monospace" font-size="14">
+    <text x="640" y="502" fill="#64748b">n</text>
+    <text x="770" y="502" text-anchor="end" fill="#64748b">0</text>
+    <text x="825" y="502" text-anchor="end" fill="#64748b">1</text>
+    <text x="880" y="502" text-anchor="end" fill="#64748b">2</text>
+    <text x="935" y="502" text-anchor="end" fill="#64748b">3</text>
+    <text x="990" y="502" text-anchor="end" fill="#64748b">4</text>
+    <text x="1045" y="502" text-anchor="end" fill="#64748b">5</text>
+    <text x="1100" y="502" text-anchor="end" fill="#64748b">6</text>
+    <text x="1155" y="502" text-anchor="end" fill="#64748b">7</text>
+    <text x="640" y="528" fill="#92400e">In</text>
+    <text x="770" y="528" text-anchor="end" fill="#0f172a">50</text>
+    <text x="825" y="528" text-anchor="end" fill="#0f172a">20</text>
+    <text x="880" y="528" text-anchor="end" fill="#0f172a">70</text>
+    <text x="935" y="528" text-anchor="end" fill="#0f172a">10</text>
+    <text x="990" y="528" text-anchor="end" fill="#0f172a">90</text>
+    <text x="1045" y="528" text-anchor="end" fill="#0f172a">30</text>
+    <text x="1100" y="528" text-anchor="end" fill="#0f172a">60</text>
+    <text x="1155" y="528" text-anchor="end" fill="#0f172a">40</text>
+    <text x="640" y="554" fill="#92400e">Trig</text>
+    <text x="770" y="554" text-anchor="end" fill="#0f172a">0</text>
+    <text x="825" y="554" text-anchor="end" fill="#0f172a">1</text>
+    <text x="880" y="554" text-anchor="end" fill="#0f172a">0</text>
+    <text x="935" y="554" text-anchor="end" fill="#0f172a">0</text>
+    <text x="990" y="554" text-anchor="end" fill="#0f172a">-2</text>
+    <text x="1045" y="554" text-anchor="end" fill="#0f172a">0</text>
+    <text x="1100" y="554" text-anchor="end" fill="#0f172a">0</text>
+    <text x="1155" y="554" text-anchor="end" fill="#0f172a">0</text>
+    <text x="640" y="580" fill="#92400e" font-weight="700">Out</text>
+    <text x="770" y="580" text-anchor="end" fill="#0f172a" font-weight="700">99</text>
+    <text x="825" y="580" text-anchor="end" fill="#0f172a" font-weight="700">20</text>
+    <text x="880" y="580" text-anchor="end" fill="#0f172a" font-weight="700">20</text>
+    <text x="935" y="580" text-anchor="end" fill="#0f172a" font-weight="700">20</text>
+    <text x="990" y="580" text-anchor="end" fill="#0f172a" font-weight="700">90</text>
+    <text x="1045" y="580" text-anchor="end" fill="#0f172a" font-weight="700">90</text>
+    <text x="1100" y="580" text-anchor="end" fill="#0f172a" font-weight="700">90</text>
+    <text x="1155" y="580" text-anchor="end" fill="#0f172a" font-weight="700">90</text>
+  </g>
+  <text x="640" y="610" font-size="12.5" fill="#991b1b">held = 90 is carried to the next call</text>
+</svg>
