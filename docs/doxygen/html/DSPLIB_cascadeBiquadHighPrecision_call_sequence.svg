@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="560" viewBox="0 0 1000 560" role="img">
+<title>Call sequence of the high precision biquad cascade</title>
+<rect width="1000" height="560" fill="#ffffff"/>
+<text x="500" y="22" font-family="Helvetica, Arial, sans-serif" font-size="14" text-anchor="middle" fill="#222222" font-weight="bold">Call sequence of DSPLIB_cascadeBiquadHighPrecision</text>
+<rect x="250" y="36" width="18" height="14" fill="#e8e8e8" stroke="#444444" stroke-width="1"/>
+<text x="274" y="48" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="start" fill="#222222">once, at start up</text>
+<rect x="494" y="36" width="18" height="14" fill="#d4efc8" stroke="#444444" stroke-width="1"/>
+<text x="518" y="48" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="start" fill="#222222">once per block</text>
+<rect x="740" y="36" width="18" height="14" fill="#f1d3ee" stroke="#444444" stroke-width="1"/>
+<text x="764" y="48" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="start" fill="#222222">when the filters are retuned</text>
+<rect x="10" y="64" width="980" height="150" fill="none" stroke="#999999" stroke-width="1" stroke-dasharray="4 3"/>
+<text x="24" y="84" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="start" fill="#222222" font-weight="bold">Set up</text>
+<rect x="30" y="110" width="170" height="64" rx="6" fill="#e8e8e8" stroke="#444444" stroke-width="1"/>
+<text x="115.0" y="130.0" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="middle" fill="#222222">getHandleSize</text>
+<text x="115.0" y="146.0" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="middle" fill="#222222">getCoeffBufferDesc</text>
+<text x="115.0" y="162.0" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="middle" fill="#222222">size the buffers</text>
+<rect x="250" y="110" width="170" height="64" rx="6" fill="#e8e8e8" stroke="#444444" stroke-width="1"/>
+<text x="335.0" y="130.0" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="middle" fill="#222222">init_checkParams</text>
+<text x="335.0" y="146.0" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="middle" fill="#222222">init</text>
+<text x="335.0" y="162.0" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="middle" fill="#222222">handle ready</text>
+<rect x="470" y="110" width="170" height="64" rx="6" fill="#e8e8e8" stroke="#444444" stroke-width="1"/>
+<text x="555.0" y="130.0" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="middle" fill="#222222">reorderCoeffs</text>
+<text x="555.0" y="146.0" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="middle" fill="#222222">[numSets][stage][5] to</text>
+<text x="555.0" y="162.0" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="middle" fill="#222222">[stage*5][numSets]</text>
+<rect x="690" y="110" width="140" height="64" rx="6" fill="#e8e8e8" stroke="#444444" stroke-width="1"/>
+<text x="760.0" y="130.0" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="middle" fill="#222222">set</text>
+<text x="760.0" y="146.0" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="middle" fill="#222222">first call:</text>
+<text x="760.0" y="162.0" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="middle" fill="#222222">takes effect at once</text>
+<rect x="870" y="110" width="110" height="64" rx="6" fill="#ffffff" stroke="#444444" stroke-width="1"/>
+<text x="925.0" y="138.0" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="middle" fill="#222222">clear the</text>
+<text x="925.0" y="154.0" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="middle" fill="#222222">state buffer</text>
+<line x1="200" y1="142" x2="250" y2="142" stroke="#444444" stroke-width="1.5"/>
+<line x1="420" y1="142" x2="470" y2="142" stroke="#444444" stroke-width="1.5"/>
+<line x1="640" y1="142" x2="690" y2="142" stroke="#444444" stroke-width="1.5"/>
+<text x="500" y="203" font-family="Helvetica, Arial, sans-serif" font-size="11" text-anchor="middle" fill="#222222">init again (for example a new block size) discards the loaded filters: call set again before exec</text>
+<rect x="10" y="230" width="980" height="310" fill="none" stroke="#999999" stroke-width="1" stroke-dasharray="4 3"/>
+<text x="24" y="250" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="start" fill="#222222" font-weight="bold">Every block</text>
+<rect x="60" y="300" width="190" height="70" rx="6" fill="#f1d3ee" stroke="#444444" stroke-width="1"/>
+<text x="155.0" y="323.0" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="middle" fill="#222222">set</text>
+<text x="155.0" y="339.0" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="middle" fill="#222222">new direct-form coefficients</text>
+<text x="155.0" y="355.0" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="middle" fill="#222222">(optional, any block)</text>
+<rect x="340" y="300" width="300" height="70" rx="6" fill="#d4efc8" stroke="#444444" stroke-width="1"/>
+<text x="490.0" y="315.0" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="middle" fill="#222222">exec</text>
+<text x="490.0" y="331.0" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="middle" fill="#222222">1. enableSmoothing = 1 and a ramp runs:</text>
+<text x="490.0" y="347.0" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="middle" fill="#222222">one ramp step of the smoothing kernel</text>
+<text x="490.0" y="363.0" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="middle" fill="#222222">2. filter the block</text>
+<rect x="730" y="300" width="200" height="70" rx="6" fill="#ffffff" stroke="#444444" stroke-width="1"/>
+<text x="830.0" y="331.0" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="middle" fill="#222222">output block</text>
+<text x="830.0" y="347.0" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="middle" fill="#222222">channel interleaved</text>
+<line x1="250" y1="335" x2="340" y2="335" stroke="#444444" stroke-width="1.5"/>
+<line x1="640" y1="335" x2="730" y2="335" stroke="#444444" stroke-width="1.5"/>
+<line x1="150" y1="300" x2="150" y2="274" stroke="#444444" stroke-width="1.5"/>
+<line x1="150" y1="274" x2="490" y2="274" stroke="#444444" stroke-width="1.5"/>
+<text x="320" y="268" font-family="Helvetica, Arial, sans-serif" font-size="11" text-anchor="middle" fill="#222222">retune: ramp starts from the coefficients in use</text>
+<line x1="490" y1="274" x2="490" y2="300" stroke="#444444" stroke-width="1.5"/>
+<text x="565" y="428" font-family="Helvetica, Arial, sans-serif" font-size="11" text-anchor="middle" fill="#222222">next block</text>
+<text x="40" y="470" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="start" fill="#222222">enableSmoothing = 0: set takes effect at once, exec only filters.</text>
+<text x="40" y="490" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="start" fill="#222222">enableSmoothing = 1: the first set takes effect at once, later sets ramp over ceil(1/smoothingCoeff) blocks.</text>
+<text x="40" y="510" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="start" fill="#222222">Idle blocks (no ramp running) make no call to the smoothing kernel.</text>
+<text x="40" y="530" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="start" fill="#222222">exec must not run before the first set.</text>
+<polygon points="250,142 241,138 241,146" fill="#444444"/>
+<polygon points="470,142 461,138 461,146" fill="#444444"/>
+<polygon points="690,142 681,138 681,146" fill="#444444"/>
+<polygon points="340,335 331,331 331,339" fill="#444444"/>
+<polygon points="730,335 721,331 721,339" fill="#444444"/>
+<polygon points="490,300 486,291 494,291" fill="#444444"/>
+<path d="M 830 370 L 830 410 L 300 410 L 300 355 L 340 355" fill="none" stroke="#444444" stroke-width="1.5" stroke-dasharray="5 3"/>
+<polygon points="340,355 331,351 331,359" fill="#444444"/>
+</svg>

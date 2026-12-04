@@ -1,0 +1,166 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="940" height="440" viewBox="0 0 940 440" role="img">
+<title>Output coefficient buffer layout</title>
+<rect width="940" height="440" fill="#ffffff"/>
+<text x="470" y="22" font-family="Helvetica, Arial, sans-serif" font-size="14" text-anchor="middle" fill="#222222" font-weight="bold">Output coefficient buffer pOut (dim_x &gt;= numSets, dim_y &gt;= numStages * 5)</text>
+<text x="470" y="42" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="middle" fill="#555555">the coefficient buffer of the filtering kernel, shown for numStages = 2, numSets = 2 and a stride_y of 4 elements</text>
+<text x="470" y="60" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="middle" fill="#555555">element of coefficient c, stage i, set j: row (i * 5) + c, column j</text>
+<rect x="250" y="72" width="18" height="14" fill="#f1d3ee" stroke="#444444" stroke-width="1"/>
+<text x="274" y="84" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="start" fill="#333333">direct form [b0 b1 b2 a1 a2]</text>
+<rect x="494" y="72" width="18" height="14" fill="#d4efc8" stroke="#444444" stroke-width="1"/>
+<text x="518" y="84" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="start" fill="#333333">high precision [Fb Gaa Gab K Fa]</text>
+<text x="266.0" y="112" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="middle" fill="#222222" font-weight="bold">outFormat = HP</text>
+<text x="194.0" y="132" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="middle" fill="#222222" font-weight="bold">set 0</text>
+<text x="242.0" y="132" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="middle" fill="#222222" font-weight="bold">set 1</text>
+<text x="290.0" y="132" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="middle" fill="#555555"></text>
+<text x="338.0" y="132" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="middle" fill="#555555"></text>
+<text x="314.0" y="132" font-family="Helvetica, Arial, sans-serif" font-size="11" text-anchor="middle" fill="#555555">not written</text>
+<text x="158" y="154" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="end" fill="#333333">row 0  stage 0</text>
+<rect x="170" y="140" width="48" height="20" fill="#d4efc8" stroke="#444444" stroke-width="1"/>
+<text x="194.0" y="154" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="middle" fill="#222222">Fb</text>
+<rect x="218" y="140" width="48" height="20" fill="#d4efc8" stroke="#444444" stroke-width="1"/>
+<text x="242.0" y="154" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="middle" fill="#222222">Fb</text>
+<rect x="266" y="140" width="48" height="20" fill="#ffffff" stroke="#444444" stroke-width="1" stroke-dasharray="4 3"/>
+<rect x="314" y="140" width="48" height="20" fill="#ffffff" stroke="#444444" stroke-width="1" stroke-dasharray="4 3"/>
+<text x="158" y="174" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="end" fill="#333333">row 1</text>
+<rect x="170" y="160" width="48" height="20" fill="#d4efc8" stroke="#444444" stroke-width="1"/>
+<text x="194.0" y="174" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="middle" fill="#222222">Gaa</text>
+<rect x="218" y="160" width="48" height="20" fill="#d4efc8" stroke="#444444" stroke-width="1"/>
+<text x="242.0" y="174" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="middle" fill="#222222">Gaa</text>
+<rect x="266" y="160" width="48" height="20" fill="#ffffff" stroke="#444444" stroke-width="1" stroke-dasharray="4 3"/>
+<rect x="314" y="160" width="48" height="20" fill="#ffffff" stroke="#444444" stroke-width="1" stroke-dasharray="4 3"/>
+<text x="158" y="194" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="end" fill="#333333">row 2</text>
+<rect x="170" y="180" width="48" height="20" fill="#d4efc8" stroke="#444444" stroke-width="1"/>
+<text x="194.0" y="194" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="middle" fill="#222222">Gab</text>
+<rect x="218" y="180" width="48" height="20" fill="#d4efc8" stroke="#444444" stroke-width="1"/>
+<text x="242.0" y="194" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="middle" fill="#222222">Gab</text>
+<rect x="266" y="180" width="48" height="20" fill="#ffffff" stroke="#444444" stroke-width="1" stroke-dasharray="4 3"/>
+<rect x="314" y="180" width="48" height="20" fill="#ffffff" stroke="#444444" stroke-width="1" stroke-dasharray="4 3"/>
+<text x="158" y="214" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="end" fill="#333333">row 3</text>
+<rect x="170" y="200" width="48" height="20" fill="#d4efc8" stroke="#444444" stroke-width="1"/>
+<text x="194.0" y="214" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="middle" fill="#222222">K</text>
+<rect x="218" y="200" width="48" height="20" fill="#d4efc8" stroke="#444444" stroke-width="1"/>
+<text x="242.0" y="214" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="middle" fill="#222222">K</text>
+<rect x="266" y="200" width="48" height="20" fill="#ffffff" stroke="#444444" stroke-width="1" stroke-dasharray="4 3"/>
+<rect x="314" y="200" width="48" height="20" fill="#ffffff" stroke="#444444" stroke-width="1" stroke-dasharray="4 3"/>
+<text x="158" y="234" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="end" fill="#333333">row 4</text>
+<rect x="170" y="220" width="48" height="20" fill="#d4efc8" stroke="#444444" stroke-width="1"/>
+<text x="194.0" y="234" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="middle" fill="#222222">Fa</text>
+<rect x="218" y="220" width="48" height="20" fill="#d4efc8" stroke="#444444" stroke-width="1"/>
+<text x="242.0" y="234" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="middle" fill="#222222">Fa</text>
+<rect x="266" y="220" width="48" height="20" fill="#ffffff" stroke="#444444" stroke-width="1" stroke-dasharray="4 3"/>
+<rect x="314" y="220" width="48" height="20" fill="#ffffff" stroke="#444444" stroke-width="1" stroke-dasharray="4 3"/>
+<text x="158" y="258" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="end" fill="#333333">row 5  stage 1</text>
+<rect x="170" y="244" width="48" height="20" fill="#d4efc8" stroke="#444444" stroke-width="1"/>
+<text x="194.0" y="258" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="middle" fill="#222222">Fb</text>
+<rect x="218" y="244" width="48" height="20" fill="#d4efc8" stroke="#444444" stroke-width="1"/>
+<text x="242.0" y="258" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="middle" fill="#222222">Fb</text>
+<rect x="266" y="244" width="48" height="20" fill="#ffffff" stroke="#444444" stroke-width="1" stroke-dasharray="4 3"/>
+<rect x="314" y="244" width="48" height="20" fill="#ffffff" stroke="#444444" stroke-width="1" stroke-dasharray="4 3"/>
+<text x="158" y="278" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="end" fill="#333333">row 6</text>
+<rect x="170" y="264" width="48" height="20" fill="#d4efc8" stroke="#444444" stroke-width="1"/>
+<text x="194.0" y="278" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="middle" fill="#222222">Gaa</text>
+<rect x="218" y="264" width="48" height="20" fill="#d4efc8" stroke="#444444" stroke-width="1"/>
+<text x="242.0" y="278" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="middle" fill="#222222">Gaa</text>
+<rect x="266" y="264" width="48" height="20" fill="#ffffff" stroke="#444444" stroke-width="1" stroke-dasharray="4 3"/>
+<rect x="314" y="264" width="48" height="20" fill="#ffffff" stroke="#444444" stroke-width="1" stroke-dasharray="4 3"/>
+<text x="158" y="298" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="end" fill="#333333">row 7</text>
+<rect x="170" y="284" width="48" height="20" fill="#d4efc8" stroke="#444444" stroke-width="1"/>
+<text x="194.0" y="298" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="middle" fill="#222222">Gab</text>
+<rect x="218" y="284" width="48" height="20" fill="#d4efc8" stroke="#444444" stroke-width="1"/>
+<text x="242.0" y="298" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="middle" fill="#222222">Gab</text>
+<rect x="266" y="284" width="48" height="20" fill="#ffffff" stroke="#444444" stroke-width="1" stroke-dasharray="4 3"/>
+<rect x="314" y="284" width="48" height="20" fill="#ffffff" stroke="#444444" stroke-width="1" stroke-dasharray="4 3"/>
+<text x="158" y="318" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="end" fill="#333333">row 8</text>
+<rect x="170" y="304" width="48" height="20" fill="#d4efc8" stroke="#444444" stroke-width="1"/>
+<text x="194.0" y="318" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="middle" fill="#222222">K</text>
+<rect x="218" y="304" width="48" height="20" fill="#d4efc8" stroke="#444444" stroke-width="1"/>
+<text x="242.0" y="318" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="middle" fill="#222222">K</text>
+<rect x="266" y="304" width="48" height="20" fill="#ffffff" stroke="#444444" stroke-width="1" stroke-dasharray="4 3"/>
+<rect x="314" y="304" width="48" height="20" fill="#ffffff" stroke="#444444" stroke-width="1" stroke-dasharray="4 3"/>
+<text x="158" y="338" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="end" fill="#333333">row 9</text>
+<rect x="170" y="324" width="48" height="20" fill="#d4efc8" stroke="#444444" stroke-width="1"/>
+<text x="194.0" y="338" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="middle" fill="#222222">Fa</text>
+<rect x="218" y="324" width="48" height="20" fill="#d4efc8" stroke="#444444" stroke-width="1"/>
+<text x="242.0" y="338" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="middle" fill="#222222">Fa</text>
+<rect x="266" y="324" width="48" height="20" fill="#ffffff" stroke="#444444" stroke-width="1" stroke-dasharray="4 3"/>
+<rect x="314" y="324" width="48" height="20" fill="#ffffff" stroke="#444444" stroke-width="1" stroke-dasharray="4 3"/>
+<text x="716.0" y="112" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="middle" fill="#222222" font-weight="bold">outFormat = DF</text>
+<text x="644.0" y="132" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="middle" fill="#222222" font-weight="bold">set 0</text>
+<text x="692.0" y="132" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="middle" fill="#222222" font-weight="bold">set 1</text>
+<text x="740.0" y="132" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="middle" fill="#555555"></text>
+<text x="788.0" y="132" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="middle" fill="#555555"></text>
+<text x="764.0" y="132" font-family="Helvetica, Arial, sans-serif" font-size="11" text-anchor="middle" fill="#555555">not written</text>
+<text x="608" y="154" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="end" fill="#333333">row 0  stage 0</text>
+<rect x="620" y="140" width="48" height="20" fill="#f1d3ee" stroke="#444444" stroke-width="1"/>
+<text x="644.0" y="154" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="middle" fill="#222222">b0</text>
+<rect x="668" y="140" width="48" height="20" fill="#f1d3ee" stroke="#444444" stroke-width="1"/>
+<text x="692.0" y="154" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="middle" fill="#222222">b0</text>
+<rect x="716" y="140" width="48" height="20" fill="#ffffff" stroke="#444444" stroke-width="1" stroke-dasharray="4 3"/>
+<rect x="764" y="140" width="48" height="20" fill="#ffffff" stroke="#444444" stroke-width="1" stroke-dasharray="4 3"/>
+<text x="608" y="174" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="end" fill="#333333">row 1</text>
+<rect x="620" y="160" width="48" height="20" fill="#f1d3ee" stroke="#444444" stroke-width="1"/>
+<text x="644.0" y="174" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="middle" fill="#222222">b1</text>
+<rect x="668" y="160" width="48" height="20" fill="#f1d3ee" stroke="#444444" stroke-width="1"/>
+<text x="692.0" y="174" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="middle" fill="#222222">b1</text>
+<rect x="716" y="160" width="48" height="20" fill="#ffffff" stroke="#444444" stroke-width="1" stroke-dasharray="4 3"/>
+<rect x="764" y="160" width="48" height="20" fill="#ffffff" stroke="#444444" stroke-width="1" stroke-dasharray="4 3"/>
+<text x="608" y="194" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="end" fill="#333333">row 2</text>
+<rect x="620" y="180" width="48" height="20" fill="#f1d3ee" stroke="#444444" stroke-width="1"/>
+<text x="644.0" y="194" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="middle" fill="#222222">b2</text>
+<rect x="668" y="180" width="48" height="20" fill="#f1d3ee" stroke="#444444" stroke-width="1"/>
+<text x="692.0" y="194" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="middle" fill="#222222">b2</text>
+<rect x="716" y="180" width="48" height="20" fill="#ffffff" stroke="#444444" stroke-width="1" stroke-dasharray="4 3"/>
+<rect x="764" y="180" width="48" height="20" fill="#ffffff" stroke="#444444" stroke-width="1" stroke-dasharray="4 3"/>
+<text x="608" y="214" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="end" fill="#333333">row 3</text>
+<rect x="620" y="200" width="48" height="20" fill="#f1d3ee" stroke="#444444" stroke-width="1"/>
+<text x="644.0" y="214" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="middle" fill="#222222">a1</text>
+<rect x="668" y="200" width="48" height="20" fill="#f1d3ee" stroke="#444444" stroke-width="1"/>
+<text x="692.0" y="214" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="middle" fill="#222222">a1</text>
+<rect x="716" y="200" width="48" height="20" fill="#ffffff" stroke="#444444" stroke-width="1" stroke-dasharray="4 3"/>
+<rect x="764" y="200" width="48" height="20" fill="#ffffff" stroke="#444444" stroke-width="1" stroke-dasharray="4 3"/>
+<text x="608" y="234" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="end" fill="#333333">row 4</text>
+<rect x="620" y="220" width="48" height="20" fill="#f1d3ee" stroke="#444444" stroke-width="1"/>
+<text x="644.0" y="234" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="middle" fill="#222222">a2</text>
+<rect x="668" y="220" width="48" height="20" fill="#f1d3ee" stroke="#444444" stroke-width="1"/>
+<text x="692.0" y="234" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="middle" fill="#222222">a2</text>
+<rect x="716" y="220" width="48" height="20" fill="#ffffff" stroke="#444444" stroke-width="1" stroke-dasharray="4 3"/>
+<rect x="764" y="220" width="48" height="20" fill="#ffffff" stroke="#444444" stroke-width="1" stroke-dasharray="4 3"/>
+<text x="608" y="258" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="end" fill="#333333">row 5  stage 1</text>
+<rect x="620" y="244" width="48" height="20" fill="#f1d3ee" stroke="#444444" stroke-width="1"/>
+<text x="644.0" y="258" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="middle" fill="#222222">b0</text>
+<rect x="668" y="244" width="48" height="20" fill="#f1d3ee" stroke="#444444" stroke-width="1"/>
+<text x="692.0" y="258" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="middle" fill="#222222">b0</text>
+<rect x="716" y="244" width="48" height="20" fill="#ffffff" stroke="#444444" stroke-width="1" stroke-dasharray="4 3"/>
+<rect x="764" y="244" width="48" height="20" fill="#ffffff" stroke="#444444" stroke-width="1" stroke-dasharray="4 3"/>
+<text x="608" y="278" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="end" fill="#333333">row 6</text>
+<rect x="620" y="264" width="48" height="20" fill="#f1d3ee" stroke="#444444" stroke-width="1"/>
+<text x="644.0" y="278" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="middle" fill="#222222">b1</text>
+<rect x="668" y="264" width="48" height="20" fill="#f1d3ee" stroke="#444444" stroke-width="1"/>
+<text x="692.0" y="278" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="middle" fill="#222222">b1</text>
+<rect x="716" y="264" width="48" height="20" fill="#ffffff" stroke="#444444" stroke-width="1" stroke-dasharray="4 3"/>
+<rect x="764" y="264" width="48" height="20" fill="#ffffff" stroke="#444444" stroke-width="1" stroke-dasharray="4 3"/>
+<text x="608" y="298" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="end" fill="#333333">row 7</text>
+<rect x="620" y="284" width="48" height="20" fill="#f1d3ee" stroke="#444444" stroke-width="1"/>
+<text x="644.0" y="298" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="middle" fill="#222222">b2</text>
+<rect x="668" y="284" width="48" height="20" fill="#f1d3ee" stroke="#444444" stroke-width="1"/>
+<text x="692.0" y="298" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="middle" fill="#222222">b2</text>
+<rect x="716" y="284" width="48" height="20" fill="#ffffff" stroke="#444444" stroke-width="1" stroke-dasharray="4 3"/>
+<rect x="764" y="284" width="48" height="20" fill="#ffffff" stroke="#444444" stroke-width="1" stroke-dasharray="4 3"/>
+<text x="608" y="318" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="end" fill="#333333">row 8</text>
+<rect x="620" y="304" width="48" height="20" fill="#f1d3ee" stroke="#444444" stroke-width="1"/>
+<text x="644.0" y="318" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="middle" fill="#222222">a1</text>
+<rect x="668" y="304" width="48" height="20" fill="#f1d3ee" stroke="#444444" stroke-width="1"/>
+<text x="692.0" y="318" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="middle" fill="#222222">a1</text>
+<rect x="716" y="304" width="48" height="20" fill="#ffffff" stroke="#444444" stroke-width="1" stroke-dasharray="4 3"/>
+<rect x="764" y="304" width="48" height="20" fill="#ffffff" stroke="#444444" stroke-width="1" stroke-dasharray="4 3"/>
+<text x="608" y="338" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="end" fill="#333333">row 9</text>
+<rect x="620" y="324" width="48" height="20" fill="#f1d3ee" stroke="#444444" stroke-width="1"/>
+<text x="644.0" y="338" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="middle" fill="#222222">a2</text>
+<rect x="668" y="324" width="48" height="20" fill="#f1d3ee" stroke="#444444" stroke-width="1"/>
+<text x="692.0" y="338" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="middle" fill="#222222">a2</text>
+<rect x="716" y="324" width="48" height="20" fill="#ffffff" stroke="#444444" stroke-width="1" stroke-dasharray="4 3"/>
+<rect x="764" y="324" width="48" height="20" fill="#ffffff" stroke="#444444" stroke-width="1" stroke-dasharray="4 3"/>
+<text x="470" y="372" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="middle" fill="#555555">HP [Fb Gaa Gab K Fa] is the coefficient layout of DSPLIB_cascadeBiquadHighPrecision, DF [b0 b1 b2 a1 a2]</text>
+<text x="470" y="390" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="middle" fill="#555555">that of the direct-form filters of DSPLIB_cascadeBiquad. The kernel writes columns 0 to numSets - 1 of</text>
+<text x="470" y="408" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="middle" fill="#555555">the first numStages * 5 rows and nothing else.</text>
+</svg>

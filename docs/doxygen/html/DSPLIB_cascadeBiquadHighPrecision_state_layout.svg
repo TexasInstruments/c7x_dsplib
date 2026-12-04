@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="780" height="240" viewBox="0 0 780 240" role="img">
+<title>Filter state buffer layout</title>
+<rect width="780" height="240" fill="#ffffff"/>
+<text x="330" y="22" font-family="Helvetica, Arial, sans-serif" font-size="14" text-anchor="middle" fill="#222222" font-weight="bold">Filter state buffer (dim_x = numChannels = 3, dim_y = 2 * numStages = 4)</text>
+<line x1="150" y1="62" x2="360" y2="62" stroke="#777777" stroke-width="1"/>
+<line x1="150" y1="58" x2="150" y2="66" stroke="#777777" stroke-width="1"/>
+<line x1="360" y1="58" x2="360" y2="66" stroke="#777777" stroke-width="1"/>
+<text x="255.0" y="56" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="middle" fill="#333333">dim_x = numChannels</text>
+<text x="185.0" y="208" font-family="Helvetica, Arial, sans-serif" font-size="11" text-anchor="middle" fill="#555555">channel 0</text>
+<text x="255.0" y="208" font-family="Helvetica, Arial, sans-serif" font-size="11" text-anchor="middle" fill="#555555">channel 1</text>
+<text x="325.0" y="208" font-family="Helvetica, Arial, sans-serif" font-size="11" text-anchor="middle" fill="#555555">channel 2</text>
+<text x="142" y="89.0" font-family="Helvetica, Arial, sans-serif" font-size="11" text-anchor="end" fill="#555555">row 0: Sa, stage 0</text>
+<rect x="150" y="70" width="70" height="30" fill="#e3e3e3" stroke="#444444" stroke-width="1"/>
+<text x="185.0" y="89.0" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="middle" fill="#222222">Sa0[0]</text>
+<rect x="220" y="70" width="70" height="30" fill="#e3e3e3" stroke="#444444" stroke-width="1"/>
+<text x="255.0" y="89.0" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="middle" fill="#222222">Sa0[1]</text>
+<rect x="290" y="70" width="70" height="30" fill="#e3e3e3" stroke="#444444" stroke-width="1"/>
+<text x="325.0" y="89.0" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="middle" fill="#222222">Sa0[2]</text>
+<text x="142" y="119.0" font-family="Helvetica, Arial, sans-serif" font-size="11" text-anchor="end" fill="#555555">row 1: Sb, stage 0</text>
+<rect x="150" y="100" width="70" height="30" fill="#e3e3e3" stroke="#444444" stroke-width="1"/>
+<text x="185.0" y="119.0" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="middle" fill="#222222">Sb0[0]</text>
+<rect x="220" y="100" width="70" height="30" fill="#e3e3e3" stroke="#444444" stroke-width="1"/>
+<text x="255.0" y="119.0" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="middle" fill="#222222">Sb0[1]</text>
+<rect x="290" y="100" width="70" height="30" fill="#e3e3e3" stroke="#444444" stroke-width="1"/>
+<text x="325.0" y="119.0" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="middle" fill="#222222">Sb0[2]</text>
+<text x="142" y="149.0" font-family="Helvetica, Arial, sans-serif" font-size="11" text-anchor="end" fill="#555555">row 2: Sa, stage 1</text>
+<rect x="150" y="130" width="70" height="30" fill="#e3e3e3" stroke="#444444" stroke-width="1"/>
+<text x="185.0" y="149.0" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="middle" fill="#222222">Sa1[0]</text>
+<rect x="220" y="130" width="70" height="30" fill="#e3e3e3" stroke="#444444" stroke-width="1"/>
+<text x="255.0" y="149.0" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="middle" fill="#222222">Sa1[1]</text>
+<rect x="290" y="130" width="70" height="30" fill="#e3e3e3" stroke="#444444" stroke-width="1"/>
+<text x="325.0" y="149.0" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="middle" fill="#222222">Sa1[2]</text>
+<text x="142" y="179.0" font-family="Helvetica, Arial, sans-serif" font-size="11" text-anchor="end" fill="#555555">row 3: Sb, stage 1</text>
+<rect x="150" y="160" width="70" height="30" fill="#e3e3e3" stroke="#444444" stroke-width="1"/>
+<text x="185.0" y="179.0" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="middle" fill="#222222">Sb1[0]</text>
+<rect x="220" y="160" width="70" height="30" fill="#e3e3e3" stroke="#444444" stroke-width="1"/>
+<text x="255.0" y="179.0" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="middle" fill="#222222">Sb1[1]</text>
+<rect x="290" y="160" width="70" height="30" fill="#e3e3e3" stroke="#444444" stroke-width="1"/>
+<text x="325.0" y="179.0" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="middle" fill="#222222">Sb1[2]</text>
+<text x="400" y="74" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="start" fill="#222222" font-weight="bold">Row 2 * stage holds Sa, row 2 * stage + 1 holds Sb.</text>
+<text x="400" y="98" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="start" fill="#222222">Each column is the state of one channel.</text>
+<text x="400" y="122" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="start" fill="#222222">The application must zero the whole buffer</text>
+<text x="400" y="140" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="start" fill="#222222">before the first exec call.</text>
+<text x="400" y="184" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="start" fill="#222222">Size: 2 * numStages * stride_y bytes.</text>
+</svg>

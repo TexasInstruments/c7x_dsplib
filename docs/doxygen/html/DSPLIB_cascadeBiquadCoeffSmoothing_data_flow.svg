@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="640" viewBox="0 0 1000 640" role="img">
+<title>Coefficient data flow of set and exec</title>
+<rect width="1000" height="640" fill="#ffffff"/>
+<text x="500" y="22" font-family="Helvetica, Arial, sans-serif" font-size="14" text-anchor="middle" fill="#222222" font-weight="bold">Data flow of set and exec, per stage and coefficient set</text>
+<rect x="250" y="36" width="18" height="14" fill="#f1d3ee" stroke="#444444" stroke-width="1"/>
+<text x="274" y="48" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="start" fill="#333333">direct form [b0 b1 b2 a1 a2]</text>
+<rect x="494" y="36" width="18" height="14" fill="#d4efc8" stroke="#444444" stroke-width="1"/>
+<text x="518" y="48" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="start" fill="#333333">high precision [Fb Gaa Gab K Fa]</text>
+<rect x="766" y="36" width="18" height="14" fill="#d6e4ff" stroke="#444444" stroke-width="1"/>
+<text x="790" y="48" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="start" fill="#333333">parameters [k g1 g2 Gaa r]</text>
+<rect x="10" y="64" width="980" height="300" fill="none" stroke="#999999" stroke-width="1" stroke-dasharray="4 3"/>
+<text x="24" y="84" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="start" fill="#222222" font-weight="bold">set(pRawCoeff, pState, pOut)</text>
+<rect x="30" y="170" width="160" height="50" rx="6" fill="#f1d3ee" stroke="#444444" stroke-width="1"/>
+<text x="110.0" y="191.0" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="middle" fill="#222222" font-weight="bold">pRawCoeff</text>
+<text x="110.0" y="207.0" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="middle" fill="#222222">DF, 5 per stage</text>
+<rect x="270" y="100" width="200" height="44" rx="6" fill="#ffffff" stroke="#444444" stroke-width="1"/>
+<text x="370.0" y="118.0" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="middle" fill="#222222">rawToParams</text>
+<text x="370.0" y="134.0" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="middle" fill="#222222">1 sqrt, 2 divides</text>
+<rect x="270" y="173" width="200" height="44" rx="6" fill="#ffffff" stroke="#444444" stroke-width="1"/>
+<text x="370.0" y="191.0" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="middle" fill="#222222">HP: convertStage</text>
+<text x="370.0" y="207.0" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="middle" fill="#222222">DF: copy</text>
+<rect x="270" y="280" width="200" height="50" rx="6" fill="#ffffff" stroke="#444444" stroke-width="1"/>
+<text x="370.0" y="301.0" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="middle" fill="#222222">paramAt(old start,</text>
+<text x="370.0" y="317.0" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="middle" fill="#222222">old target, progress)</text>
+<rect x="560" y="100" width="190" height="44" rx="6" fill="#d6e4ff" stroke="#444444" stroke-width="1"/>
+<text x="655.0" y="118.0" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="middle" fill="#222222" font-weight="bold">section 1</text>
+<text x="655.0" y="134.0" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="middle" fill="#222222">target parameters</text>
+<rect x="560" y="173" width="95.0" height="44" fill="#d4efc8" stroke="#444444" stroke-width="1"/>
+<rect x="655.0" y="173" width="95.0" height="44" fill="#f1d3ee" stroke="#444444" stroke-width="1"/>
+<text x="655.0" y="167" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="middle" fill="#222222" font-weight="bold">section 2: target</text>
+<text x="607.5" y="199.0" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="middle" fill="#222222">HP</text>
+<text x="702.5" y="199.0" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="middle" fill="#222222">DF</text>
+<rect x="560" y="283" width="190" height="44" rx="6" fill="#d6e4ff" stroke="#444444" stroke-width="1"/>
+<text x="655.0" y="301.0" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="middle" fill="#222222" font-weight="bold">section 0</text>
+<text x="655.0" y="317.0" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="middle" fill="#222222">start parameters</text>
+<rect x="830" y="170" width="70.0" height="50" fill="#d4efc8" stroke="#444444" stroke-width="1"/>
+<rect x="900.0" y="170" width="70.0" height="50" fill="#f1d3ee" stroke="#444444" stroke-width="1"/>
+<text x="900.0" y="164" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="middle" fill="#222222" font-weight="bold">pOut</text>
+<text x="865.0" y="199.0" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="middle" fill="#222222">HP</text>
+<text x="935.0" y="199.0" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="middle" fill="#222222">DF</text>
+<polyline points="190,185 230,185 230,122 268,122" fill="none" stroke="#444444" stroke-width="1.2"/>
+<polygon points="268.0,122.0 259.0,126.0 259.0,118.0" fill="#444444"/>
+<polyline points="190,195 268,195" fill="none" stroke="#444444" stroke-width="1.2"/>
+<polygon points="268.0,195.0 259.0,199.0 259.0,191.0" fill="#444444"/>
+<polyline points="470,122 558,122" fill="none" stroke="#444444" stroke-width="1.2"/>
+<polygon points="558.0,122.0 549.0,126.0 549.0,118.0" fill="#444444"/>
+<polyline points="470,195 558,195" fill="none" stroke="#444444" stroke-width="1.2"/>
+<polygon points="558.0,195.0 549.0,199.0 549.0,191.0" fill="#444444"/>
+<polyline points="470,305 558,305" fill="none" stroke="#444444" stroke-width="1.2"/>
+<polygon points="558.0,305.0 549.0,309.0 549.0,301.0" fill="#444444"/>
+<polyline points="750,195 828,195" fill="none" stroke="#444444" stroke-width="1.2" stroke-dasharray="5 4"/>
+<polygon points="828.0,195.0 819.0,199.0 819.0,191.0" fill="#444444"/>
+<text x="789" y="186" font-family="Helvetica, Arial, sans-serif" font-size="11" text-anchor="middle" fill="#555555">immediate</text>
+<text x="370" y="352" font-family="Helvetica, Arial, sans-serif" font-size="11" text-anchor="middle" fill="#555555">read before sections 0 and 1 are overwritten: the point in use, mid-ramp or not</text>
+<text x="655" y="352" font-family="Helvetica, Arial, sans-serif" font-size="11" text-anchor="middle" fill="#555555">immediate: start = new target</text>
+<text x="24" y="252" font-family="Helvetica, Arial, sans-serif" font-size="11" text-anchor="start" fill="#555555">immediate = first set after init, or smoothingCoeff = 1:</text>
+<text x="24" y="268" font-family="Helvetica, Arial, sans-serif" font-size="11" text-anchor="start" fill="#555555">pOut written now, no ramp</text>
+<text x="24" y="300" font-family="Helvetica, Arial, sans-serif" font-size="11" text-anchor="start" fill="#555555">otherwise: progress = 1, a ramp</text>
+<text x="24" y="316" font-family="Helvetica, Arial, sans-serif" font-size="11" text-anchor="start" fill="#555555">starts and pOut is not touched</text>
+<rect x="10" y="380" width="980" height="250" fill="none" stroke="#999999" stroke-width="1" stroke-dasharray="4 3"/>
+<text x="24" y="400" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="start" fill="#222222" font-weight="bold">exec(pState, pOut), once per block while a ramp runs: progress = max(progress - smoothingCoeff, 0)</text>
+<rect x="30" y="420" width="190" height="44" rx="6" fill="#d6e4ff" stroke="#444444" stroke-width="1"/>
+<text x="125.0" y="438.0" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="middle" fill="#222222" font-weight="bold">section 0</text>
+<text x="125.0" y="454.0" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="middle" fill="#222222">start parameters</text>
+<rect x="30" y="476" width="190" height="44" rx="6" fill="#d6e4ff" stroke="#444444" stroke-width="1"/>
+<text x="125.0" y="494.0" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="middle" fill="#222222" font-weight="bold">section 1</text>
+<text x="125.0" y="510.0" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="middle" fill="#222222">target parameters</text>
+<rect x="30" y="560" width="95.0" height="44" fill="#d4efc8" stroke="#444444" stroke-width="1"/>
+<rect x="125.0" y="560" width="95.0" height="44" fill="#f1d3ee" stroke="#444444" stroke-width="1"/>
+<text x="125.0" y="554" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="middle" fill="#222222" font-weight="bold">section 2: target</text>
+<text x="77.5" y="586.0" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="middle" fill="#222222">HP</text>
+<text x="172.5" y="586.0" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="middle" fill="#222222">DF</text>
+<rect x="330" y="440" width="260" height="60" rx="6" fill="#ffffff" stroke="#444444" stroke-width="1"/>
+<text x="460.0" y="458.0" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="middle" fill="#222222">paramAt(start, target, progress)</text>
+<text x="460.0" y="474.0" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="middle" fill="#222222">HP: paramsToHp   DF: paramsToRaw</text>
+<text x="460.0" y="490.0" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="middle" fill="#222222">double, rounded once to fp32</text>
+<rect x="330" y="560" width="260" height="44" rx="6" fill="#ffffff" stroke="#444444" stroke-width="1"/>
+<text x="460.0" y="586.0" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="middle" fill="#222222">copy</text>
+<rect x="760" y="500" width="70.0" height="50" fill="#d4efc8" stroke="#444444" stroke-width="1"/>
+<rect x="830.0" y="500" width="70.0" height="50" fill="#f1d3ee" stroke="#444444" stroke-width="1"/>
+<text x="830.0" y="494" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="middle" fill="#222222" font-weight="bold">pOut</text>
+<text x="795.0" y="529.0" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="middle" fill="#222222">HP</text>
+<text x="865.0" y="529.0" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="middle" fill="#222222">DF</text>
+<polyline points="220,442 328,460" fill="none" stroke="#444444" stroke-width="1.2"/>
+<polygon points="328.0,460.0 318.5,462.5 319.8,454.6" fill="#444444"/>
+<polyline points="220,498 328,480" fill="none" stroke="#444444" stroke-width="1.2"/>
+<polygon points="328.0,480.0 319.8,485.4 318.5,477.5" fill="#444444"/>
+<polyline points="220,582 328,582" fill="none" stroke="#444444" stroke-width="1.2"/>
+<polygon points="328.0,582.0 319.0,586.0 319.0,578.0" fill="#444444"/>
+<polyline points="590,470 680,470 680,515 758,515" fill="none" stroke="#444444" stroke-width="1.2"/>
+<polygon points="758.0,515.0 749.0,519.0 749.0,511.0" fill="#444444"/>
+<polyline points="590,582 680,582 680,535 758,535" fill="none" stroke="#444444" stroke-width="1.2"/>
+<polygon points="758.0,535.0 749.0,539.0 749.0,531.0" fill="#444444"/>
+<text x="690" y="460" font-family="Helvetica, Arial, sans-serif" font-size="11" text-anchor="start" fill="#555555">progress &gt; 0</text>
+<text x="690" y="600" font-family="Helvetica, Arial, sans-serif" font-size="11" text-anchor="start" fill="#555555">progress = 0, last step:</text>
+<text x="690" y="615" font-family="Helvetica, Arial, sans-serif" font-size="11" text-anchor="start" fill="#555555">bit-identical to a set without smoothing</text>
+</svg>

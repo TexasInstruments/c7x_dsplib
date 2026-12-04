@@ -119,6 +119,8 @@ reference implementation under `test/DSPLIB_idat_gen/DSPLIB_<kernel>/` for test 
 |--------|-------------|
 | `DSPLIB_fir` | FIR filter |
 | `DSPLIB_cascadeBiquad` | Cascade biquad IIR filter (DF1, DF2, TDF2, TIF) |
+| `DSPLIB_cascadeBiquadHighPrecision` | High precision (state-space) cascade biquad with coefficient smoothing |
+| `DSPLIB_cascadeBiquadCoeffSmoothing` | Per-block coefficient smoothing for biquad cascades (HP or direct-form output) |
 
 ### Data Conversion & Memory
 | Kernel | Description |

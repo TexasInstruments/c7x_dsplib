@@ -1,0 +1,65 @@
+ID,testType,dataType,numChannels,numStages,enableNChCoeffs,outFormat,outPadded,smoothingCoeff,coeffSetA,coeffSetB,coeffSetC,retuneBlock,retargetBlock,numExecReps,numReps,demoCase,outputDataLocation,testCategory,Comment
+1,STATIC,float,1,1,False,HP,False,0.25,dense,dense,none,1,0,10,1,False,DSPLIB_TEST_OUTPUT_HEAP,1,"HP shared, one ramp"
+2,STATIC,float,2,2,False,HP,False,0.25,dense,dense,none,1,0,10,1,True,DSPLIB_TEST_OUTPUT_HEAP,1,"HP shared, one ramp"
+3,STATIC,float,4,3,False,HP,False,0.25,dense,dense,none,1,0,10,1,False,DSPLIB_TEST_OUTPUT_HEAP,1,"HP shared, one ramp"
+4,STATIC,float,8,4,False,HP,False,0.25,dense,dense,none,1,0,10,1,False,DSPLIB_TEST_OUTPUT_HEAP,1,"HP shared, one ramp"
+5,STATIC,float,16,8,False,HP,False,0.25,dense,dense,none,1,0,10,1,False,DSPLIB_TEST_OUTPUT_HEAP,1,"HP shared, one ramp"
+6,STATIC,float,3,5,False,HP,False,0.25,dense,dense,none,1,0,10,1,False,DSPLIB_TEST_OUTPUT_HEAP,1,"HP shared, one ramp"
+7,STATIC,float,7,7,False,HP,False,0.25,dense,dense,none,1,0,10,1,False,DSPLIB_TEST_OUTPUT_HEAP,1,"HP shared, one ramp"
+8,STATIC,float,1,1,True,HP,False,0.25,dense,dense,none,1,0,10,1,False,DSPLIB_TEST_OUTPUT_HEAP,2,"HP per channel, one ramp"
+9,STATIC,float,2,2,True,HP,False,0.25,dense,dense,none,1,0,10,1,False,DSPLIB_TEST_OUTPUT_HEAP,2,"HP per channel, one ramp"
+10,STATIC,float,15,3,True,HP,False,0.25,dense,dense,none,1,0,10,1,False,DSPLIB_TEST_OUTPUT_HEAP,2,"HP per channel, one ramp"
+11,STATIC,float,16,4,True,HP,False,0.25,dense,dense,none,1,0,10,1,False,DSPLIB_TEST_OUTPUT_HEAP,2,"HP per channel, one ramp"
+12,STATIC,float,17,2,True,HP,False,0.25,dense,dense,none,1,0,10,1,False,DSPLIB_TEST_OUTPUT_HEAP,2,"HP per channel, one ramp"
+13,STATIC,float,33,1,True,HP,False,0.25,dense,dense,none,1,0,10,1,False,DSPLIB_TEST_OUTPUT_HEAP,2,"HP per channel, one ramp"
+14,STATIC,float,33,5,True,HP,False,0.25,dense,dense,none,1,0,10,1,False,DSPLIB_TEST_OUTPUT_HEAP,2,"HP per channel, one ramp"
+15,STATIC,float,8,8,True,HP,False,0.25,dense,dense,none,1,0,10,1,False,DSPLIB_TEST_OUTPUT_HEAP,2,"HP per channel, one ramp"
+16,STATIC,float,1,1,False,HP,False,0.25,dense,dense,none,1,0,10,1,False,DSPLIB_TEST_OUTPUT_HEAP,3,"HP shared, one ramp"
+17,STATIC,float,4,3,False,HP,False,0.25,dense,dense,none,1,0,10,1,False,DSPLIB_TEST_OUTPUT_HEAP,3,"HP shared, one ramp"
+18,STATIC,float,17,2,False,HP,False,0.25,dense,dense,none,1,0,10,1,False,DSPLIB_TEST_OUTPUT_HEAP,3,"HP shared, one ramp"
+19,STATIC,float,16,6,False,HP,False,0.25,dense,dense,none,1,0,10,1,False,DSPLIB_TEST_OUTPUT_HEAP,3,"HP shared, one ramp"
+20,STATIC,float,1,1,True,HP,False,0.25,dense,dense,none,1,0,10,1,False,DSPLIB_TEST_OUTPUT_HEAP,3,"HP per channel, one ramp"
+21,STATIC,float,4,3,True,HP,False,0.25,dense,dense,none,1,0,10,1,False,DSPLIB_TEST_OUTPUT_HEAP,3,"HP per channel, one ramp"
+22,STATIC,float,17,2,True,HP,False,0.25,dense,dense,none,1,0,10,1,False,DSPLIB_TEST_OUTPUT_HEAP,3,"HP per channel, one ramp"
+23,STATIC,float,16,6,True,HP,False,0.25,dense,dense,none,1,0,10,1,False,DSPLIB_TEST_OUTPUT_HEAP,3,"HP per channel, one ramp"
+24,STATIC,float,5,3,False,HP,True,0.25,dense,dense,none,1,0,10,1,False,DSPLIB_TEST_OUTPUT_HEAP,4,HP Padded output pitch
+25,STATIC,float,5,3,True,HP,True,0.25,dense,dense,none,1,0,10,1,False,DSPLIB_TEST_OUTPUT_HEAP,4,HP Padded output pitch
+26,STATIC,float,4,3,True,HP,False,1.0,dense,dense,none,1,0,5,1,False,DSPLIB_TEST_OUTPUT_HEAP,5,HP smoothingCoeff 1
+27,STATIC,float,4,3,True,HP,False,0.5,dense,dense,none,1,0,6,1,False,DSPLIB_TEST_OUTPUT_HEAP,5,HP smoothingCoeff 0.5
+28,STATIC,float,4,3,True,HP,False,0.0333333,dense,dense,none,1,0,34,1,False,DSPLIB_TEST_OUTPUT_HEAP,5,HP smoothingCoeff 0.0333333
+29,STATIC,float,4,3,True,HP,False,0.001,dense,dense,none,1,0,1004,1,False,DSPLIB_TEST_OUTPUT_HEAP,5,HP smoothingCoeff 0.001
+30,STATIC,float,4,3,False,HP,False,1.0,dense,dense,none,1,0,6,1,False,DSPLIB_TEST_OUTPUT_HEAP,5,HP smoothingCoeff 1
+31,STATIC,float,4,3,True,HP,False,0.25,dense,none,none,0,0,6,1,False,DSPLIB_TEST_OUTPUT_HEAP,6,"HP First set applies at once, no ramp"
+32,STATIC,float,4,3,False,HP,False,0.25,none,dense,none,1,0,6,1,False,DSPLIB_TEST_OUTPUT_HEAP,6,"HP No set before the first exec, then first set at block 1"
+33,STATIC,float,8,4,False,HP,False,0.1,dense,dense,dense,1,4,24,1,False,DSPLIB_TEST_OUTPUT_HEAP,7,HP Retarget while ramp runs
+34,STATIC,float,8,4,True,HP,False,0.1,dense,dense,dense,1,4,24,1,False,DSPLIB_TEST_OUTPUT_HEAP,7,HP Retarget while ramp runs
+35,STATIC,float,4,2,True,HP,False,0.25,dense,dense,dense,1,1,12,1,False,DSPLIB_TEST_OUTPUT_HEAP,7,HP Retarget one block after the set
+36,STATIC,float,4,2,True,HP,False,0.25,dense,dense,dense,1,0,12,1,False,DSPLIB_TEST_OUTPUT_HEAP,7,"HP Set A retargeted at block 0, first load then ramp"
+37,STATIC,float,8,4,True,HP,False,0.05,lowHpf,lowHpf,none,1,0,30,1,False,DSPLIB_TEST_OUTPUT_HEAP,8,HP lowHpf pairs
+38,STATIC,float,8,4,True,HP,False,0.05,nearDc,nearDc,none,1,0,30,1,False,DSPLIB_TEST_OUTPUT_HEAP,8,HP nearDc pairs
+39,STATIC,float,8,4,True,HP,False,0.05,highQ,highQ,none,1,0,30,1,False,DSPLIB_TEST_OUTPUT_HEAP,8,HP highQ pairs
+40,STATIC,float,8,4,True,HP,False,0.05,realComplex,realComplex,none,1,0,30,1,False,DSPLIB_TEST_OUTPUT_HEAP,8,HP realComplex pairs
+41,STATIC,float,16,2,False,HP,False,0.05,lowHpf,lowHpf,lowHpf,1,10,40,1,False,DSPLIB_TEST_OUTPUT_HEAP,8,HP lowHpf chained retarget shared
+42,STATIC,float,17,3,True,HP,False,0.02,nearDc,nearDc,nearDc,1,20,70,1,False,DSPLIB_TEST_OUTPUT_HEAP,8,HP nearDc chained retarget
+43,STATIC,float,4,4,True,HP,False,0.1,identity,dense,identity,1,5,25,1,False,DSPLIB_TEST_OUTPUT_HEAP,8,HP Identity to active and back
+44,STATIC,float,2,2,False,DF,False,0.25,dense,dense,none,1,0,10,1,False,DSPLIB_TEST_OUTPUT_HEAP,1,"DF shared, one ramp"
+45,STATIC,float,16,8,False,DF,False,0.25,dense,dense,none,1,0,10,1,False,DSPLIB_TEST_OUTPUT_HEAP,1,"DF shared, one ramp"
+46,STATIC,float,2,2,True,DF,False,0.25,dense,dense,none,1,0,10,1,False,DSPLIB_TEST_OUTPUT_HEAP,2,"DF per channel, one ramp"
+47,STATIC,float,16,4,True,DF,False,0.25,dense,dense,none,1,0,10,1,False,DSPLIB_TEST_OUTPUT_HEAP,2,"DF per channel, one ramp"
+48,STATIC,float,33,5,True,DF,False,0.25,dense,dense,none,1,0,10,1,False,DSPLIB_TEST_OUTPUT_HEAP,2,"DF per channel, one ramp"
+49,STATIC,float,5,3,False,DF,True,0.25,dense,dense,none,1,0,10,1,False,DSPLIB_TEST_OUTPUT_HEAP,4,DF Padded output pitch
+50,STATIC,float,5,3,True,DF,True,0.25,dense,dense,none,1,0,10,1,False,DSPLIB_TEST_OUTPUT_HEAP,4,DF Padded output pitch
+51,STATIC,float,4,3,True,DF,False,0.5,dense,dense,none,1,0,6,1,False,DSPLIB_TEST_OUTPUT_HEAP,5,DF smoothingCoeff 0.5
+52,STATIC,float,4,3,True,DF,False,0.0333333,dense,dense,none,1,0,34,1,False,DSPLIB_TEST_OUTPUT_HEAP,5,DF smoothingCoeff 0.0333333
+53,STATIC,float,4,3,False,DF,False,1.0,dense,dense,none,1,0,6,1,False,DSPLIB_TEST_OUTPUT_HEAP,5,DF smoothingCoeff 1
+54,STATIC,float,8,4,True,DF,False,0.1,dense,dense,dense,1,4,24,1,False,DSPLIB_TEST_OUTPUT_HEAP,7,DF Retarget while ramp runs
+55,STATIC,float,4,2,True,DF,False,0.25,dense,dense,dense,1,1,12,1,False,DSPLIB_TEST_OUTPUT_HEAP,7,DF Retarget one block after the set
+56,STATIC,float,8,4,True,DF,False,0.05,lowHpf,lowHpf,none,1,0,30,1,False,DSPLIB_TEST_OUTPUT_HEAP,8,DF lowHpf pairs
+57,STATIC,float,8,4,True,DF,False,0.05,nearDc,nearDc,none,1,0,30,1,False,DSPLIB_TEST_OUTPUT_HEAP,8,DF nearDc pairs
+58,STATIC,float,8,4,True,DF,False,0.05,highQ,highQ,none,1,0,30,1,False,DSPLIB_TEST_OUTPUT_HEAP,8,DF highQ pairs
+59,STATIC,float,17,3,True,DF,False,0.02,nearDc,nearDc,nearDc,1,20,70,1,False,DSPLIB_TEST_OUTPUT_HEAP,8,DF nearDc chained retarget
+60,STATIC,float,4,4,True,DF,False,0.1,identity,dense,identity,1,5,25,1,False,DSPLIB_TEST_OUTPUT_HEAP,8,DF Identity to active and back
+61,STATIC,float,1,1,False,DF,False,0.25,dense,dense,none,1,0,10,1,False,DSPLIB_TEST_OUTPUT_HEAP,1,"DF shared, one stage"
+62,STATIC,float,3,4,False,DF,True,0.25,dense,dense,dense,1,2,10,1,False,DSPLIB_TEST_OUTPUT_HEAP,1,"DF shared, four stages, retarget"
+63,STATIC,float,1,5,False,HP,True,0.1,dense,dense,none,1,0,12,1,False,DSPLIB_TEST_OUTPUT_HEAP,1,"HP shared, five stages"
+64,STATIC,float,4,1,True,DF,False,0.25,dense,dense,none,1,0,10,1,False,DSPLIB_TEST_OUTPUT_HEAP,2,"DF per channel, one group, one stage"
