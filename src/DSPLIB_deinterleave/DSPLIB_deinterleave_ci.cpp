@@ -9,6 +9,9 @@
 #define SE_SE0_PARAM_OFFSET (SE_PARAM_BASE)
 #define SE_SA0_PARAM_OFFSET (SE_SE0_PARAM_OFFSET + SE_PARAM_SIZE)
 #define MASK_OFFFSET (SE_SA0_PARAM_OFFSET + 128)
+#define SE_SE1_PARAM_OFFSET (MASK_OFFFSET + MASK_VALUE)
+
+static inline __SE_TEMPLATE_v1 DSPLIB_deinterleave_getSe1Params(__SE_TEMPLATE_v1 se0Params);
 
 /**********************************************************************/
 /* INITIALIZATION                                                     */
@@ -317,6 +320,7 @@ inline void deinterleave_init(DSPLIB_kernelHandle         handle,
       sa0Params.DIMFMT = __SA_DIMFMT_3D;
 
       *(__SE_TEMPLATE_v1 *) ((uint8_t *) pBlock + SE_SE0_PARAM_OFFSET) = se0Params;
+      *(__SE_TEMPLATE_v1 *) ((uint8_t *) pBlock + SE_SE1_PARAM_OFFSET) = DSPLIB_deinterleave_getSe1Params(se0Params);
       *(__SA_TEMPLATE_v1 *) ((uint8_t *) pBlock + SE_SA0_PARAM_OFFSET) = sa0Params;
    }
 
@@ -382,6 +386,28 @@ template DSPLIB_STATUS DSPLIB_deinterleave_init_ci<uint8_t>(DSPLIB_kernelHandle 
 /**********************************************************************/
 /* IMPLEMENTATION                                                     */
 /**********************************************************************/
+
+/* SE1 reads channel 1 starting one element after SE0. For the decimated (2-channel) stream, clip its fetch with
+ * DECDIM at ICNT0 - 1 elements so it stays inside the input buffer; ICNT0 stays a multiple of the decimation factor
+ * and the number of vectors is unchanged. Non-decimated (transposed) streams are returned unchanged. */
+static inline __SE_TEMPLATE_v1 DSPLIB_deinterleave_getSe1Params(__SE_TEMPLATE_v1 se0Params)
+{
+   __SE_TEMPLATE_v1 se1Params = se0Params;
+
+   if (se0Params.DECIM == __SE_DECIM_2) {
+      se1Params.DIMFMT        = __SE_DIMFMT_2D;
+      se1Params.ICNT1         = 1;
+      se1Params.DIM1          = 0;
+      se1Params.DECDIM1       = __SE_DECDIM_DIM1;
+      se1Params.DECDIM1_WIDTH = se0Params.ICNT0 - 1U;
+   }
+   else {
+      /* Nothing to do here */
+   }
+
+   return se1Params;
+}
+
 template <typename dataType>
 inline void deinterleave_compute_64_32bit(DSPLIB_kernelHandle handle, void *restrict pIn, void *restrict pOut)
 {
@@ -417,7 +443,8 @@ inline void deinterleave_compute_64_32bit(DSPLIB_kernelHandle handle, void *rest
       __SA0_CLOSE();
    }
    else {
-      __SE1_OPEN(pInLocal + 1, se0Params);
+      __SE_TEMPLATE_v1 se1Params = *(__SE_TEMPLATE_v1 *) ((uint8_t *) pBlock + SE_SE1_PARAM_OFFSET);
+      __SE1_OPEN(pInLocal + 1, se1Params);
 
       for (int32_t i = 0; i < loopCount; i++) {
          vec loadVec1 = c7x::strm_eng<0, vec>::get_adv();
@@ -487,7 +514,8 @@ inline void deinterleave_compute_16bit(DSPLIB_kernelHandle handle, void *restric
       __SA0_CLOSE();
    }
    else {
-      __SE1_OPEN(pInLocal + 1, se0Params);
+      __SE_TEMPLATE_v1 se1Params = *(__SE_TEMPLATE_v1 *) ((uint8_t *) pBlock + SE_SE1_PARAM_OFFSET);
+      __SE1_OPEN(pInLocal + 1, se1Params);
 
       for (int32_t i = 0; i < loopCount; i++) {
          vec loadVec1 = c7x::strm_eng<0, vec>::get_adv();
@@ -553,7 +581,8 @@ inline void deinterleave_compute_8bit(DSPLIB_kernelHandle handle, void *restrict
    }
    else {
       {
-         __SE1_OPEN(pInLocal + 1, se0Params);
+         __SE_TEMPLATE_v1 se1Params = *(__SE_TEMPLATE_v1 *) ((uint8_t *) pBlock + SE_SE1_PARAM_OFFSET);
+         __SE1_OPEN(pInLocal + 1, se1Params);
 
          for (int32_t i = 0; i < loopCount; i++) {
             vec loadVec1 = c7x::strm_eng<0, vec>::get_adv();

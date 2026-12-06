@@ -488,6 +488,10 @@ int test_main(uint32_t *pProfile)
    }
 }
 
+/* The kernels load whole vectors and write widened (accumulator) results, so the coverage buffers are
+ * zero-initialised and padded generously (transposed SE reads a full vector of rows). */
+#define COV_PAD_BYTES 4096
+
 int coverage_test_main()
 {
 
@@ -502,6 +506,15 @@ int coverage_test_main()
    int32_t                  handleSize = DSPLIB_minerror_getHandleSize(&kerInitArgs);
    DSPLIB_kernelHandle      handle     = malloc(handleSize);
    int                      fail       = 0;
+
+   memset(&currPrm, 0, sizeof(currPrm));
+   currPrm.testPattern = RANDOM;
+   memset(&bufParamsIn, 0, sizeof(bufParamsIn));
+   memset(&bufParamsErrCoefs, 0, sizeof(bufParamsErrCoefs));
+   memset(&bufParamsOutIndex, 0, sizeof(bufParamsOutIndex));
+   memset(&bufParamsOutVal, 0, sizeof(bufParamsOutVal));
+   memset(&kerInitArgs, 0, sizeof(kerInitArgs));
+   bufParamsErrCoefs.data_type = DSPLIB_INT32; /* type checks in cases 1001/1002 compare against this */
    void                    *pIn        = (void *) TI_memalign(DSPLIB_L2DATA_ALIGNMENT, 64);
    void                    *pErrCoefs  = (void *) TI_memalign(DSPLIB_L2DATA_ALIGNMENT, 64);
    int                     *pMaxIndex  = (int *) TI_memalign(DSPLIB_L2DATA_ALIGNMENT, 64);
@@ -586,10 +599,10 @@ int coverage_test_main()
 
          int32_t dataWidth         = DSPLIB_sizeof(currPrm.dataType);
          bufParamsOutVal.data_type = currPrm.dataType;
-         void *pInTemp             = (void *) malloc(bufParamsIn.stride_y * bufParamsIn.dim_y);
-         void *pErrCoefsTemp       = (void *) malloc(currPrm.errCoefsSize * DSPLIB_sizeof(currPrm.dataType));
-         int  *pMaxIndexTemp       = (int *) malloc(sizeof(int) * bufParamsOutVal.dim_x);
-         void *pMaxValTemp         = (void *) malloc(bufParamsOutVal.dim_x * dataWidth);
+         void *pInTemp             = (void *) calloc(1, bufParamsIn.stride_y * bufParamsIn.dim_y + COV_PAD_BYTES);
+         void *pErrCoefsTemp       = (void *) calloc(1, currPrm.errCoefsSize * DSPLIB_sizeof(currPrm.dataType) + COV_PAD_BYTES);
+         int  *pMaxIndexTemp       = (int *) calloc(1, sizeof(int) * bufParamsOutVal.dim_x + COV_PAD_BYTES);
+         void *pMaxValTemp         = (void *) calloc(1, bufParamsOutVal.dim_x * dataWidth + COV_PAD_BYTES);
 
          int  *pMaxIndexCn = (int *) (ddrBuffer);
          void *pMaxValCn   = (void *) (ddrBuffer + (sizeof(int) * bufParamsOutIndex.dim_x));
@@ -646,10 +659,10 @@ int coverage_test_main()
 
          int32_t dataWidth         = DSPLIB_sizeof(currPrm.dataType);
          bufParamsOutVal.data_type = currPrm.dataType;
-         void *pInTemp             = (void *) malloc(bufParamsIn.stride_y * bufParamsIn.dim_y);
-         void *pErrCoefsTemp       = (void *) malloc(currPrm.errCoefsSize * DSPLIB_sizeof(currPrm.dataType));
-         int  *pMaxIndexTemp       = (int *) malloc(sizeof(int) * bufParamsOutVal.dim_x);
-         void *pMaxValTemp         = (void *) malloc(bufParamsOutVal.dim_x * dataWidth);
+         void *pInTemp             = (void *) calloc(1, bufParamsIn.stride_y * bufParamsIn.dim_y + COV_PAD_BYTES);
+         void *pErrCoefsTemp       = (void *) calloc(1, currPrm.errCoefsSize * DSPLIB_sizeof(currPrm.dataType) + COV_PAD_BYTES);
+         int  *pMaxIndexTemp       = (int *) calloc(1, sizeof(int) * bufParamsOutVal.dim_x + COV_PAD_BYTES);
+         void *pMaxValTemp         = (void *) calloc(1, bufParamsOutVal.dim_x * dataWidth + COV_PAD_BYTES);
 
          int  *pMaxIndexCn = (int *) (ddrBuffer);
          void *pMaxValCn   = (void *) (ddrBuffer + (sizeof(int) * bufParamsOutIndex.dim_x));
@@ -706,10 +719,10 @@ int coverage_test_main()
 
          int32_t dataWidth         = DSPLIB_sizeof(currPrm.dataType);
          bufParamsOutVal.data_type = currPrm.dataType;
-         void *pInTemp             = (void *) malloc(bufParamsIn.stride_y * bufParamsIn.dim_y);
-         void *pErrCoefsTemp       = (void *) malloc(currPrm.errCoefsSize * DSPLIB_sizeof(currPrm.dataType));
-         int  *pMaxIndexTemp       = (int *) malloc(sizeof(int) * bufParamsOutVal.dim_x);
-         void *pMaxValTemp         = (void *) malloc(bufParamsOutVal.dim_x * dataWidth);
+         void *pInTemp             = (void *) calloc(1, bufParamsIn.stride_y * bufParamsIn.dim_y + COV_PAD_BYTES);
+         void *pErrCoefsTemp       = (void *) calloc(1, currPrm.errCoefsSize * DSPLIB_sizeof(currPrm.dataType) + COV_PAD_BYTES);
+         int  *pMaxIndexTemp       = (int *) calloc(1, sizeof(int) * bufParamsOutVal.dim_x + COV_PAD_BYTES);
+         void *pMaxValTemp         = (void *) calloc(1, bufParamsOutVal.dim_x * dataWidth + COV_PAD_BYTES);
 
          int  *pMaxIndexCn = (int *) (ddrBuffer);
          void *pMaxValCn   = (void *) (ddrBuffer + (sizeof(int) * bufParamsOutIndex.dim_x));
@@ -778,10 +791,10 @@ int coverage_test_main()
          bufParamsOutVal.dim_x   = 1;
 
          int32_t dataWidth     = 1;
-         void   *pInTemp       = (void *) malloc(bufParamsIn.stride_y * bufParamsIn.dim_y);
-         void   *pErrCoefsTemp = (void *) malloc(currPrm.errCoefsSize * DSPLIB_sizeof(currPrm.dataType));
-         int    *pMaxIndexTemp = (int *) malloc(sizeof(int) * bufParamsOutVal.dim_x);
-         void   *pMaxValTemp   = (void *) malloc(bufParamsOutVal.dim_x * dataWidth);
+         void   *pInTemp       = (void *) calloc(1, bufParamsIn.stride_y * bufParamsIn.dim_y + COV_PAD_BYTES);
+         void   *pErrCoefsTemp = (void *) calloc(1, currPrm.errCoefsSize * DSPLIB_sizeof(currPrm.dataType) + COV_PAD_BYTES);
+         int    *pMaxIndexTemp = (int *) calloc(1, sizeof(int) * bufParamsOutVal.dim_x + COV_PAD_BYTES);
+         void   *pMaxValTemp   = (void *) calloc(1, bufParamsOutVal.dim_x * dataWidth + COV_PAD_BYTES);
 
          void *pIn       = NULL;
          void *pErrCoefs = NULL;
@@ -831,10 +844,10 @@ int coverage_test_main()
          bufParamsOutVal.dim_x   = 1;
 
          int32_t dataWidth     = 1;
-         void   *pInTemp       = (void *) malloc(bufParamsIn.stride_y * bufParamsIn.dim_y);
-         void   *pErrCoefsTemp = (void *) malloc(currPrm.errCoefsSize * DSPLIB_sizeof(currPrm.dataType));
-         int    *pMaxIndexTemp = (int *) malloc(sizeof(int) * bufParamsOutVal.dim_x);
-         void   *pMaxValTemp   = (void *) malloc(bufParamsOutVal.dim_x * dataWidth);
+         void   *pInTemp       = (void *) calloc(1, bufParamsIn.stride_y * bufParamsIn.dim_y + COV_PAD_BYTES);
+         void   *pErrCoefsTemp = (void *) calloc(1, currPrm.errCoefsSize * DSPLIB_sizeof(currPrm.dataType) + COV_PAD_BYTES);
+         int    *pMaxIndexTemp = (int *) calloc(1, sizeof(int) * bufParamsOutVal.dim_x + COV_PAD_BYTES);
+         void   *pMaxValTemp   = (void *) calloc(1, bufParamsOutVal.dim_x * dataWidth + COV_PAD_BYTES);
 
          void *pIn       = NULL;
          void *pErrCoefs = NULL;

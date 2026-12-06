@@ -46,7 +46,7 @@ int DSPLIB_mat_submat_copy_d(uint32_t *pProfile, uint8_t LevelOfFeedback)
    uint32_t             repCount;
    uint32_t             numReps;
    DSPLIB_bufParams2D_t bufParamsX, bufParamsY;
-   uint64_t             hwCycles;
+   uint64_t             hwCycles = 0;
 #if !defined(EVM_TEST)
 
 #endif // #if !defined(EVM_TEST)
@@ -364,7 +364,7 @@ int DSPLIB_mat_submat_copy_d(uint32_t *pProfile, uint8_t LevelOfFeedback)
                 (((currPrm.heightX * DSPLIB_sizeof(currPrm.dataType)) + (__C7X_VEC_SIZE_BYTES__ - 1)) /
                  __C7X_VEC_SIZE_BYTES__) *
                 currPrm.widthX;
-            hwCycles_local    = hwCycles;
+            hwCycles          = hwCycles_local;
             per_vector_cycles = (float_t) ((double_t) hwCycles / (double_t) num_se_fetches);
             // write to CSV, must happen prior to write to screen because TI_profile_formula clears values in counters
             fprintf(fpYputCSV, "mat_submat_copy, %d, %d, %d, -, %d, 1, 1, %d, %d, %3.2f\n", testNum,
@@ -454,8 +454,12 @@ int coverage_test_main()
    void                          *pIn        = (void *) TI_memalign(DSPLIB_L2DATA_ALIGNMENT, 64);
    void                          *pOut       = (void *) TI_memalign(DSPLIB_L2DATA_ALIGNMENT, 64);
 
-   bufParamsIn.dim_x  = 16;
-   bufParamsOut.dim_x = 16;
+   bufParamsIn.dim_x     = 16;
+   bufParamsIn.dim_y     = 16;
+   bufParamsIn.stride_y  = 16 * sizeof(int32_t);
+   bufParamsOut.dim_x    = 16;
+   bufParamsOut.dim_y    = 16;
+   bufParamsOut.stride_y = 16 * sizeof(int32_t);
 
    kerInitArgs.dir   = 0;
    kerInitArgs.stRow = 0;
@@ -548,6 +552,10 @@ int coverage_test_main()
       sprintf(desc, "%s", "COVERAGE TEST");
       TI_profile_add_test(testNum++, 0, 0, 0, currentTestFail, desc);
    }
+
+   TI_align_free(pIn);
+   TI_align_free(pOut);
+   free(handle);
 
 #if defined(ENABLE_LDRA_COVERAGE)
    /* For every call of DSPLIB_mat_submat_copy_getHandleSize() the execution history is pushed

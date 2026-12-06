@@ -14,7 +14,7 @@
  *
  */
 #define MASK_VALUE 64
-#define DSPLIB_deinterleave_IXX_IXX_OXX_PBLOCK_SIZE (2 * SE_PARAM_SIZE + sizeof(int32_t) + 2 * MASK_VALUE)
+#define DSPLIB_deinterleave_IXX_IXX_OXX_PBLOCK_SIZE (3 * SE_PARAM_SIZE + sizeof(int32_t) + 2 * MASK_VALUE)
 
 /*!
  *  @brief This is a function pointer type that conforms to the

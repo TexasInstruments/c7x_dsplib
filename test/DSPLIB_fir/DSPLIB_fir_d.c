@@ -431,6 +431,61 @@ int test_main(uint32_t *pProfile)
    }
 }
 
+/* Runs init + exec of the (generic) MMA kernel for a fixed-point data type. These types are rejected by
+ * DSPLIB_fir_init_checkParams(), so they cannot be reached from the idat test cases. */
+static DSPLIB_STATUS DSPLIB_fir_coverage_mmaInitExec(DSPLIB_kernelHandle handle,
+                                                    int32_t             dataType,
+                                                    int32_t             mmaSize,
+                                                    int32_t             dataSize,
+                                                    int32_t             filterSize)
+{
+   DSPLIB_STATUS        status;
+   DSPLIB_fir_InitArgs  initArgs;
+   DSPLIB_bufParams2D_t bufParamsIn, bufParamsFilter, bufParamsOut;
+   const int32_t        bufBytes = 16 * 1024;
+
+   memset(&initArgs, 0, sizeof(initArgs));
+   initArgs.funcStyle  = DSPLIB_FUNCTION_OPTIMIZED;
+   initArgs.dataSize   = dataSize;
+   initArgs.filterSize = filterSize;
+   initArgs.batchSize  = 1;
+   initArgs.enableMMA  = 1;
+   initArgs.MMA_SIZE   = mmaSize;
+
+   bufParamsIn.data_type     = dataType;
+   bufParamsIn.dim_x         = dataSize;
+   bufParamsIn.dim_y         = 1;
+   bufParamsIn.stride_y      = dataSize * DSPLIB_sizeof(dataType);
+   bufParamsOut.data_type    = dataType;
+   bufParamsOut.dim_y        = 1;
+   bufParamsOut.stride_y     = dataSize * DSPLIB_sizeof(dataType);
+   bufParamsFilter.data_type = dataType;
+   bufParamsFilter.dim_y     = 1;
+
+   status = DSPLIB_fir_getSizes(&initArgs, &bufParamsIn, &bufParamsFilter, &bufParamsOut);
+   if (status == DSPLIB_SUCCESS) {
+      status = DSPLIB_fir_init(handle, &bufParamsIn, &bufParamsFilter, &bufParamsOut, &initArgs);
+   }
+   if (status == DSPLIB_SUCCESS) {
+      void *pIn     = TI_memalign(DSPLIB_L2DATA_ALIGNMENT, bufBytes);
+      void *pFilter = TI_memalign(DSPLIB_L2DATA_ALIGNMENT, bufBytes);
+      void *pOut    = TI_memalign(DSPLIB_L2DATA_ALIGNMENT, bufBytes);
+      if (pIn && pFilter && pOut) {
+         memset(pIn, 1, bufBytes);
+         memset(pFilter, 0, bufBytes);
+         memset(pOut, 0, bufBytes);
+         status = DSPLIB_fir_exec(handle, pIn, (uint8_t *) pFilter + (2 * mmaSize * DSPLIB_sizeof(dataType)), pOut);
+      }
+      else {
+         status = DSPLIB_ERR_FAILURE;
+      }
+      TI_align_free(pIn);
+      TI_align_free(pFilter);
+      TI_align_free(pOut);
+   }
+   return status;
+}
+
 int coverage_test_main()
 {
    int32_t              testNum         = 1000;
@@ -463,7 +518,7 @@ int coverage_test_main()
    bufParamsIn.dim_x  = 16;
    bufParamsOut.dim_x = 16;
 
-   while (testNum <= 1010) {
+   while (testNum <= 1014) {
 
       switch (testNum) {
       case 1000:
@@ -572,6 +627,38 @@ int coverage_test_main()
          status_fir            = DSPLIB_fir_getSizes(&kerInitArgs, &bufParamsIn, &bufParamsFilter, &bufParamsOut);
          currentTestFail       = ((status_init != DSPLIB_ERR_INVALID_TYPE) || (status_nat_init != DSPLIB_SUCCESS) ||
                             (status_opt_init != DSPLIB_SUCCESS) || (status_fir != DSPLIB_SUCCESS));
+         break;
+
+      case 1011: /* DSPLIB_INT32 MMA init + exec (generic MMA exec) */
+         status_opt_init = DSPLIB_fir_coverage_mmaInitExec(handle, DSPLIB_INT32, DSPLIB_MMA_SIZE_32_BIT, 64, 4);
+         currentTestFail = (status_opt_init != DSPLIB_SUCCESS);
+         break;
+
+      case 1012: /* DSPLIB_INT16 MMA init + exec (generic MMA exec) */
+         status_opt_init = DSPLIB_fir_coverage_mmaInitExec(handle, DSPLIB_INT16, DSPLIB_MMA_SIZE_16_BIT, 64, 4);
+         currentTestFail = (status_opt_init != DSPLIB_SUCCESS);
+         break;
+
+      case 1013: /* DSPLIB_INT8 MMA init + exec (generic MMA exec) */
+         status_opt_init = DSPLIB_fir_coverage_mmaInitExec(handle, DSPLIB_INT8, DSPLIB_MMA_SIZE_8_BIT, 64, 4);
+         currentTestFail = (status_opt_init != DSPLIB_SUCCESS);
+         break;
+
+      case 1014: /* dataSize < filterSize with MMA */
+         bufParamsIn.data_type     = DSPLIB_FLOAT32;
+         bufParamsOut.data_type    = DSPLIB_FLOAT32;
+         bufParamsFilter.data_type = DSPLIB_FLOAT32;
+         bufParamsIn.stride_y      = 8 * DSPLIB_sizeof(DSPLIB_FLOAT32);
+         bufParamsOut.stride_y     = 8 * DSPLIB_sizeof(DSPLIB_FLOAT32);
+         bufParamsFilter.stride_y  = 16 * DSPLIB_sizeof(DSPLIB_FLOAT32);
+         bufParamsOut.dim_x        = 8;
+         kerInitArgs.funcStyle     = DSPLIB_FUNCTION_OPTIMIZED;
+         kerInitArgs.dataSize      = 8;
+         kerInitArgs.filterSize    = 16;
+         kerInitArgs.enableMMA     = 1;
+         status_opt_init = DSPLIB_fir_init(handle, &bufParamsIn, &bufParamsFilter, &bufParamsOut, &kerInitArgs);
+         kerInitArgs.enableMMA = 0;
+         currentTestFail       = (status_opt_init != DSPLIB_SUCCESS);
          break;
 
       default:

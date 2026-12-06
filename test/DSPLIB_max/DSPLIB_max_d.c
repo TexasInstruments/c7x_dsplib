@@ -56,7 +56,7 @@ int DSPLIB_max_d(uint32_t *pProfile, uint8_t LevelOfFeedback)
    TI_profile_init("DSPLIB_max");
    // file IO for Loki benchmarking
    FILE *fpOutputCSV = fopen("DSPLIB_max.csv", "w+");
-   fprintf(fpOutputCSV, "Kernel, Test ID, Test type, Bit Width, Parameters, Data size, Batch size, Filter size, Arch "
+   fprintf(fpOutputCSV, "Kernel, Test ID, Test type, Bit Width, Parameters, Data size, Arch "
                         "cycles, Loki cycles, Loki/Arch cycles, Pass/Fail\n");
 
    for (tpi = 0; tpi < test_cases; tpi++) {
@@ -98,7 +98,13 @@ int DSPLIB_max_d(uint32_t *pProfile, uint8_t LevelOfFeedback)
             dataWidth = DSPLIB_sizeof(currPrm.dataType);
          }
 
-         void *pIn = (void *) TI_memalign(DSPLIB_L2DATA_ALIGNMENT, bufParamsIn.dim_x * dataWidth);
+         /* The kernel loads whole vectors (the tail is masked), so pad the input to a full vector and clear it */
+         int32_t eleCount   = __C7X_VEC_SIZE_BYTES__ / dataWidth;
+         int32_t inBufBytes = DSPLIB_ceilingDiv(bufParamsIn.dim_x, eleCount) * eleCount * dataWidth;
+         void   *pIn        = (void *) TI_memalign(DSPLIB_L2DATA_ALIGNMENT, inBufBytes);
+         if (pIn) {
+            memset(pIn, 0, inBufBytes);
+         }
 
          void *pOut, *pOutCn;
          if (currPrm.outputDataLocation == DSPLIB_TEST_OUTPUT_HEAP) {
@@ -278,9 +284,9 @@ int DSPLIB_max_d(uint32_t *pProfile, uint8_t LevelOfFeedback)
 
             // write to CSV, must happen prior to write to screen because TI_profile_formula_max clears values in
             // counters
-            fprintf(fpOutputCSV, "max, %d, %d, %d, Data size:%d, %d, %d, %d, %lu, %lu, %.2f, %d\n", testNum,
+            fprintf(fpOutputCSV, "max, %d, %d, %d, Data size:%d, %d, %lu, %lu, %.2f, %d\n", testNum,
                     currPrm.testPattern, DSPLIB_sizeof(bufParamsIn.data_type) * 8, currPrm.dataSize, currPrm.dataSize,
-                    archCycles, cycles[TI_PROFILE_KERNEL_OPT],
+                    (unsigned long) archCycles, (unsigned long) cycles[TI_PROFILE_KERNEL_OPT],
                     ((DSPLIB_F32) cycles[TI_PROFILE_KERNEL_OPT]) / ((DSPLIB_F32) archCycles), !currentTestFail);
 
             TI_profile_add_test(testNum++, currPrm.dataSize, 0, 0, currentTestFail, desc);
@@ -439,6 +445,7 @@ int coverage_test_main()
    }
    TI_align_free(pIn);
    TI_align_free(pOut);
+   free(handle);
 
 #if defined(ENABLE_LDRA_COVERAGE)
    /* For every call of DSPLIB_max_getHandleSize() the execution history is pushed

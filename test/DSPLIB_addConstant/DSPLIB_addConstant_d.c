@@ -57,7 +57,7 @@ int DSPLIB_addConstant_d(uint32_t *pProfile, uint8_t LevelOfFeedback)
 
    // file IO for Loki benchmarking
    FILE *fpOutputCSV = fopen("DSPLIB_addConstant.csv", "w+");
-   fprintf(fpOutputCSV, "Kernel, Test ID, Test type, Bit Width, Parameters, Data size, Batch size, Filter size, Arch "
+   fprintf(fpOutputCSV, "Kernel, Test ID, Test type, Bit Width, Parameters, Data size, Arch "
                         "cycles, Loki cycles, Loki/Arch cycles, Pass/Fail\n");
 
    for (tpi = 0; tpi < test_cases; tpi++) {
@@ -286,9 +286,9 @@ int DSPLIB_addConstant_d(uint32_t *pProfile, uint8_t LevelOfFeedback)
 
             // write to CSV, must happen prior to write to screen because TI_profile_formula_addConstant clears values
             // in counters
-            fprintf(fpOutputCSV, "addConstant, %d, %d, %d, Data size:%d, %d, %d, %d, %lu, %lu, %.2f, %d\n", testNum,
+            fprintf(fpOutputCSV, "addConstant, %d, %d, %d, Data size:%d, %d, %lu, %lu, %.2f, %d\n", testNum,
                     currPrm.testPattern, DSPLIB_sizeof(bufParamsIn.data_type) * 8, currPrm.dataSize, currPrm.dataSize,
-                    archCycles, cycles[TI_PROFILE_KERNEL_OPT],
+                    (unsigned long) archCycles, (unsigned long) cycles[TI_PROFILE_KERNEL_OPT],
                     ((DSPLIB_F32) cycles[TI_PROFILE_KERNEL_OPT]) / ((DSPLIB_F32) archCycles), !currentTestFail);
 
             TI_profile_add_test(testNum++, currPrm.dataSize, 0, 0, currentTestFail, desc);
@@ -414,6 +414,7 @@ int coverage_test_main()
    TI_align_free(pIn1);
    TI_align_free(pIn2);
    TI_align_free(pOut);
+   free(handle);
 
 #if defined(ENABLE_LDRA_COVERAGE)
    /* For every call of DSPLIB_addConstant_getHandleSize() the execution history is pushed

@@ -100,7 +100,17 @@ int DSPLIB_diag_d(uint32_t *pProfile, uint8_t LevelOfFeedback)
             dataWidth = DSPLIB_sizeof(currPrm.dataType);
          }
 
-         void *pIn = (void *) TI_memalign(DSPLIB_L2DATA_ALIGNMENT, bufParamsIn.dim_x * bufParamsIn.dim_y * dataWidth);
+         /* The transposed streaming engine walks the diagonal with a stride of (order + 1) elements for a whole
+          * vector of rows (the rows past the end of the matrix are only decimated, but are still addressed), so pad
+          * the input to cover the last strip and clear it */
+         int32_t vecEles    = __C7X_VEC_SIZE_BYTES__ / dataWidth;
+         int32_t stripEles  = DSPLIB_ceilingDiv(bufParamsIn.dim_x, vecEles) * vecEles * (bufParamsIn.dim_x + 1);
+         int32_t matEles    = bufParamsIn.dim_x * bufParamsIn.dim_y;
+         int32_t inBufBytes = (((stripEles > matEles) ? stripEles : matEles) * dataWidth) + (2 * __C7X_VEC_SIZE_BYTES__);
+         void *pIn = (void *) TI_memalign(DSPLIB_L2DATA_ALIGNMENT, inBufBytes);
+         if (pIn) {
+            memset(pIn, 0, inBufBytes);
+         }
 
          void *pOut, *pOutCn;
          if (currPrm.outputDataLocation == DSPLIB_TEST_OUTPUT_HEAP) {
@@ -384,7 +394,7 @@ int coverage_test_main()
 
    bufParamsIn.dim_x  = 16;
    bufParamsOut.dim_x = 16;
-   while (testNum <= 1005) {
+   while (testNum <= 1006) {
       switch (testNum) {
       case 1000:
          bufParamsIn.data_type  = DSPLIB_INT32;
@@ -429,6 +439,19 @@ int coverage_test_main()
          kerInitArgs.funcStyle  = DSPLIB_FUNCTION_OPTIMIZED;
          status_opt             = DSPLIB_diag_init(handle, &bufParamsIn, &bufParamsOut, &kerInitArgs);
          currentTestFail        = ((status_nat != DSPLIB_ERR_INVALID_TYPE) || (status_opt != DSPLIB_ERR_INVALID_TYPE));
+         break;
+      case 1006:
+         bufParamsIn.data_type  = DSPLIB_INT32;
+         bufParamsOut.data_type = DSPLIB_INT32;
+         bufParamsIn.dim_y      = bufParamsIn.dim_x;
+         bufParamsIn.stride_y   = (bufParamsIn.dim_x * DSPLIB_sizeof(DSPLIB_INT32)) + 4; // != dim_x * sizeof(type)
+         kerInitArgs.dataSize   = bufParamsIn.dim_x;
+         kerInitArgs.funcStyle  = DSPLIB_FUNCTION_NATC;
+         status_nat            = DSPLIB_diag_init_checkParams(handle, &bufParamsIn, &bufParamsOut, &kerInitArgs);
+         kerInitArgs.funcStyle = DSPLIB_FUNCTION_OPTIMIZED;
+         status_opt            = DSPLIB_diag_init_checkParams(handle, &bufParamsIn, &bufParamsOut, &kerInitArgs);
+         currentTestFail       = ((status_nat != DSPLIB_ERR_NOT_EQUAL_WIDTH_STRIDE) ||
+                            (status_opt != DSPLIB_ERR_NOT_EQUAL_WIDTH_STRIDE));
          break;
       default:
          break;

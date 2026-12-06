@@ -437,6 +437,8 @@ int coverage_test_main()
             status_opt = DSPLIB_fltoq15_exec(handle, pIn, pOut);
          }
          currentTestFail = ((status_nat != DSPLIB_SUCCESS) || (status_opt != DSPLIB_SUCCESS));
+         TI_align_free(pIn);
+         TI_align_free(pOut);
       } break;
       default:
          break;
@@ -447,6 +449,10 @@ int coverage_test_main()
       sprintf(desc, "%s", "COVERAGE TEST");
       TI_profile_add_test(testNum++, 0, 0, 0, currentTestFail, desc);
    }
+
+   TI_align_free(pIn);
+   TI_align_free(pOut);
+   free(handle);
 
 #if defined(ENABLE_LDRA_COVERAGE)
    /* For every call of DSPLIB_fltoq15_getHandleSize() the execution history is pushed
