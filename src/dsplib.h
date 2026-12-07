@@ -17,6 +17,8 @@
 #include "DSPLIB_blk_eswap/DSPLIB_blk_eswap.h"
 #include "DSPLIB_blk_move/DSPLIB_blk_move.h"
 #include "DSPLIB_cascadeBiquad/DSPLIB_cascadeBiquad.h"
+#include "DSPLIB_cascadeBiquadCoeffSmoothing/DSPLIB_cascadeBiquadCoeffSmoothing.h"
+#include "DSPLIB_cascadeBiquadHighPrecision/DSPLIB_cascadeBiquadHighPrecision.h"
 #include "DSPLIB_cholesky/DSPLIB_cholesky.h"
 #include "DSPLIB_cholesky/DSPLIB_cholesky_inplace.h"
 #include "DSPLIB_cholesky/DSPLIB_cholesky_solver.h"

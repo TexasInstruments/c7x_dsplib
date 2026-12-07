@@ -1,0 +1,82 @@
+ID,testType,dataType,dataSize,numChannels,numStages,dataPitch,filterVarPitch,enableNChCoeffs,coeffSetA,coeffSetB,enableSmoothing,smoothingCoeff,retuneBlock,numExecReps,numReps,demoCase,outputDataLocation,testCategory,Comment
+1,STATIC,float,64,1,1,4,4,False,bypassMix,none,0,0.064493,0,2,1,False,DSPLIB_TEST_OUTPUT_HEAP,1,Shared coeffs no retune
+2,STATIC,float,64,2,2,8,8,False,bypassMix,none,0,0.064493,0,2,1,True,DSPLIB_TEST_OUTPUT_HEAP,1,Shared coeffs no retune
+3,STATIC,float,64,4,3,16,16,False,bypassMix,none,0,0.064493,0,2,1,False,DSPLIB_TEST_OUTPUT_HEAP,1,Shared coeffs no retune
+4,STATIC,float,64,8,4,32,32,False,bypassMix,none,0,0.064493,0,2,1,False,DSPLIB_TEST_OUTPUT_HEAP,1,Shared coeffs no retune
+5,STATIC,float,32,16,8,64,64,False,bypassMix,none,0,0.064493,0,2,1,False,DSPLIB_TEST_OUTPUT_HEAP,1,Shared coeffs no retune
+6,STATIC,float,48,3,5,12,12,False,bypassMix,none,0,0.064493,0,2,1,False,DSPLIB_TEST_OUTPUT_HEAP,1,Shared coeffs odd channels and stages
+7,STATIC,float,17,7,7,28,28,False,bypassMix,none,0,0.064493,0,3,1,False,DSPLIB_TEST_OUTPUT_HEAP,1,Shared coeffs odd block size
+8,STATIC,float,1,2,3,8,8,False,bypassMix,none,0,0.064493,0,16,1,False,DSPLIB_TEST_OUTPUT_HEAP,1,Single sample blocks
+9,STATIC,float,64,1,1,4,4,True,bypassMix,none,0,0.064493,0,2,1,False,DSPLIB_TEST_OUTPUT_HEAP,2,Per channel coeffs no retune
+10,STATIC,float,64,2,2,8,8,True,bypassMix,none,0,0.064493,0,2,1,False,DSPLIB_TEST_OUTPUT_HEAP,2,Per channel coeffs no retune
+11,STATIC,float,64,4,3,16,16,True,bypassMix,none,0,0.064493,0,2,1,False,DSPLIB_TEST_OUTPUT_HEAP,2,Per channel coeffs no retune
+12,STATIC,float,64,8,4,32,32,True,bypassMix,none,0,0.064493,0,2,1,False,DSPLIB_TEST_OUTPUT_HEAP,2,Per channel coeffs no retune
+13,STATIC,float,32,16,8,64,64,True,bypassMix,none,0,0.064493,0,2,1,False,DSPLIB_TEST_OUTPUT_HEAP,2,Per channel coeffs no retune
+14,STATIC,float,48,3,5,12,12,True,bypassMix,none,0,0.064493,0,2,1,False,DSPLIB_TEST_OUTPUT_HEAP,2,Per channel coeffs odd channels and stages
+15,STATIC,float,17,7,7,28,28,True,bypassMix,none,0,0.064493,0,3,1,False,DSPLIB_TEST_OUTPUT_HEAP,2,Per channel coeffs odd block size
+16,STATIC,float,64,4,4,16,16,False,dense,none,0,0.064493,0,2,1,False,DSPLIB_TEST_OUTPUT_HEAP,3,All stages active
+17,STATIC,float,64,4,4,16,16,True,dense,none,0,0.064493,0,2,1,False,DSPLIB_TEST_OUTPUT_HEAP,3,All stages active per channel
+18,STATIC,float,64,4,4,16,16,False,identity,none,0,0.064493,0,2,1,False,DSPLIB_TEST_OUTPUT_HEAP,3,All stages identity
+19,STATIC,float,64,4,4,16,16,True,identity,none,0,0.064493,0,2,1,False,DSPLIB_TEST_OUTPUT_HEAP,3,All stages identity per channel
+20,STATIC,float,480,1,1,4,4,False,lowHpf,none,0,0.064493,0,4,1,False,DSPLIB_TEST_OUTPUT_HEAP,4,10 Hz HPF at 48 kHz
+21,STATIC,float,480,2,2,8,8,False,lowHpf,none,0,0.064493,0,4,1,False,DSPLIB_TEST_OUTPUT_HEAP,4,Cascaded 10 Hz HPF at 48 kHz
+22,STATIC,float,32,2,3,8,8,False,bypassMix,bypassMix,1,0.2,4,80,1,False,DSPLIB_TEST_OUTPUT_HEAP,5,Smoothed retune shared coeffs
+23,STATIC,float,32,4,4,16,16,True,bypassMix,bypassMix,1,0.2,4,80,1,False,DSPLIB_TEST_OUTPUT_HEAP,5,Smoothed retune per channel coeffs
+24,STATIC,float,16,2,3,8,8,False,dense,identity,1,0.2,2,100,1,False,DSPLIB_TEST_OUTPUT_HEAP,5,Smoothed retune active to identity
+25,STATIC,float,16,2,3,8,8,True,identity,dense,1,0.2,2,100,1,False,DSPLIB_TEST_OUTPUT_HEAP,5,Smoothed retune identity to active
+26,STATIC,float,32,3,4,12,12,False,none,bypassMix,1,0.5,0,40,1,False,DSPLIB_TEST_OUTPUT_HEAP,5,Smoothing on: the first set applies at once
+27,STATIC,float,32,2,2,8,8,False,bypassMix,bypassMix,1,0.064493,30,40,1,False,DSPLIB_TEST_OUTPUT_HEAP,5,Smoothing still in progress at end
+28,STATIC,float,32,2,2,8,8,True,bypassMix,bypassMix,1,1.0,3,8,1,False,DSPLIB_TEST_OUTPUT_HEAP,5,Smoothing on with smoothingCoeff 1 applies immediately
+29,STATIC,float,32,2,2,8,8,False,bypassMix,bypassMix,0,0.0,3,8,1,False,DSPLIB_TEST_OUTPUT_HEAP,5,Smoothing off with smoothingCoeff 0
+30,STATIC,float,4,2,3,8,8,False,dense,identity,1,0.5,1,60,1,False,DSPLIB_TEST_OUTPUT_HEAP,5,Short blocks active to identity
+31,STATIC,float,64,3,3,64,64,False,bypassMix,none,0,0.064493,0,2,1,False,DSPLIB_TEST_OUTPUT_HEAP,6,Padded data and state pitch
+32,STATIC,float,32,5,4,128,32,True,bypassMix,bypassMix,1,0.2,2,40,1,False,DSPLIB_TEST_OUTPUT_HEAP,6,Padded pitch with smoothed retune
+33,STATIC,float,64,4,4,16,16,False,bypassMix,none,0,0.064493,0,2,3,False,DSPLIB_TEST_OUTPUT_HEAP,7,Repeated runs
+34,STATIC,float,64,4,4,16,16,False,bypassMix,none,0,0.064493,0,2,1,False,DSPLIB_TEST_OUTPUT_MSMC,7,Output in MSMC
+35,STATIC,float,32,2,3,8,8,False,dense,bypassMix,0,1.0,2,6,1,False,DSPLIB_TEST_OUTPUT_HEAP,5,Hard retune active to identity to active
+36,STATIC,float,32,2,3,8,8,True,bypassMix,dense,0,1.0,2,6,1,False,DSPLIB_TEST_OUTPUT_HEAP,5,Hard retune identity to active
+37,STATIC,float,256,11,13,44,44,False,bypassMix,none,0,0.064493,0,2,1,False,DSPLIB_TEST_OUTPUT_HEAP,1,Shared coeffs 11 channels 13 stages block size 256
+38,STATIC,float,8,11,13,44,44,False,bypassMix,none,0,0.064493,0,2,1,False,DSPLIB_TEST_OUTPUT_HEAP,1,Shared coeffs 11 channels 13 stages block size 8
+39,STATIC,float,256,11,13,44,44,True,bypassMix,none,0,0.064493,0,2,1,False,DSPLIB_TEST_OUTPUT_HEAP,2,Per channel coeffs 11 channels 13 stages block size 256
+40,STATIC,float,8,11,13,44,44,True,bypassMix,none,0,0.064493,0,2,1,False,DSPLIB_TEST_OUTPUT_HEAP,2,Per channel coeffs 11 channels 13 stages block size 8
+41,STATIC,float,32,1,1,4,4,False,midHpf,lowHpf,1,0.064493,2,160,1,False,DSPLIB_TEST_OUTPUT_HEAP,5,Retune 40 Hz to 10 Hz HPF 10 ms smoothing
+42,STATIC,float,1,1,1,4,4,False,midHpf,lowHpf,1,0.002081,2,4200,1,False,DSPLIB_TEST_OUTPUT_HEAP,5,Retune 40 Hz to 10 Hz HPF single sample blocks
+43,STATIC,float,8,2,2,8,8,True,midHpf,lowHpf,1,0.016529,2,640,1,False,DSPLIB_TEST_OUTPUT_HEAP,5,Retune 40 Hz to 10 Hz HPF 10 ms smoothing 8 sample blocks per channel
+44,STATIC,float,64,16,1,64,64,False,bypassMix,none,0,0.064493,0,2,1,False,DSPLIB_TEST_OUTPUT_HEAP,8,pair 16ch 1 stage
+45,STATIC,float,64,16,2,64,64,False,bypassMix,none,0,0.064493,0,2,1,False,DSPLIB_TEST_OUTPUT_HEAP,8,pair 16ch 2 stages
+46,STATIC,float,64,16,3,64,64,False,bypassMix,none,0,0.064493,0,2,1,False,DSPLIB_TEST_OUTPUT_HEAP,8,pair 16ch 3 stages
+47,STATIC,float,64,16,4,64,64,False,bypassMix,none,0,0.064493,0,2,1,False,DSPLIB_TEST_OUTPUT_HEAP,8,pair 16ch 4 stages
+48,STATIC,float,64,16,6,64,64,False,bypassMix,none,0,0.064493,0,2,1,False,DSPLIB_TEST_OUTPUT_HEAP,8,pair 16ch 6 stages
+49,STATIC,float,8,16,4,64,64,False,bypassMix,none,0,0.064493,0,2,1,False,DSPLIB_TEST_OUTPUT_HEAP,8,pair 16ch 4 stages block 8
+50,STATIC,float,256,16,4,64,64,False,bypassMix,none,0,0.064493,0,2,1,False,DSPLIB_TEST_OUTPUT_HEAP,8,pair 16ch 4 stages block 256
+51,STATIC,float,64,12,4,48,48,False,bypassMix,none,0,0.064493,0,2,1,False,DSPLIB_TEST_OUTPUT_HEAP,8,pair 12ch 4 stages
+52,STATIC,float,64,24,4,96,96,False,bypassMix,none,0,0.064493,0,2,1,False,DSPLIB_TEST_OUTPUT_HEAP,8,pair 24ch 4 stages
+53,STATIC,float,64,32,2,128,128,False,bypassMix,none,0,0.064493,0,2,1,False,DSPLIB_TEST_OUTPUT_HEAP,8,pair 32ch 2 stages
+54,STATIC,float,64,32,4,128,128,False,bypassMix,none,0,0.064493,0,2,1,False,DSPLIB_TEST_OUTPUT_HEAP,8,pair 32ch 4 stages
+55,STATIC,float,64,32,8,128,128,False,bypassMix,none,0,0.064493,0,2,1,False,DSPLIB_TEST_OUTPUT_HEAP,8,pair 32ch 8 stages
+56,STATIC,float,64,48,3,192,192,False,bypassMix,none,0,0.064493,0,2,1,False,DSPLIB_TEST_OUTPUT_HEAP,8,pair 48ch 3 stages
+57,STATIC,float,32,32,5,128,128,False,bypassMix,bypassMix,1,0.2,4,40,1,False,DSPLIB_TEST_OUTPUT_HEAP,8,pair 32ch 5 stages smoothed retune
+58,STATIC,float,64,3,4,12,12,False,bypassMix,none,0,0.064493,0,2,1,False,DSPLIB_TEST_OUTPUT_HEAP,9,Contiguous 3ch 4 stages shared
+59,STATIC,float,64,5,4,20,20,False,bypassMix,none,0,0.064493,0,2,1,False,DSPLIB_TEST_OUTPUT_HEAP,9,Contiguous 5ch 4 stages shared
+60,STATIC,float,64,7,4,28,28,False,bypassMix,none,0,0.064493,0,2,1,False,DSPLIB_TEST_OUTPUT_HEAP,9,Contiguous 7ch 4 stages shared
+61,STATIC,float,64,7,4,28,28,True,bypassMix,none,0,0.064493,0,2,1,False,DSPLIB_TEST_OUTPUT_HEAP,9,Contiguous 7ch 4 stages per channel
+62,STATIC,float,64,7,8,28,28,True,bypassMix,none,0,0.064493,0,2,1,False,DSPLIB_TEST_OUTPUT_HEAP,9,Contiguous 7ch 8 stages per channel
+63,STATIC,float,64,5,7,20,20,False,bypassMix,none,0,0.064493,0,2,1,False,DSPLIB_TEST_OUTPUT_HEAP,9,Contiguous 5ch 7 stages shared
+64,STATIC,float,64,9,4,36,36,True,bypassMix,none,0,0.064493,0,2,1,False,DSPLIB_TEST_OUTPUT_HEAP,9,Contiguous 9ch 4 stages per channel
+65,STATIC,float,64,9,4,36,36,False,bypassMix,none,0,0.064493,0,2,1,False,DSPLIB_TEST_OUTPUT_HEAP,9,Contiguous 9ch 4 stages shared
+66,STATIC,float,64,11,8,44,44,True,bypassMix,none,0,0.064493,0,2,1,False,DSPLIB_TEST_OUTPUT_HEAP,9,Contiguous 11ch 8 stages per channel
+67,STATIC,float,64,13,4,52,52,True,bypassMix,none,0,0.064493,0,2,1,False,DSPLIB_TEST_OUTPUT_HEAP,9,Contiguous 13ch 4 stages per channel
+68,STATIC,float,64,15,4,60,60,True,bypassMix,none,0,0.064493,0,2,1,False,DSPLIB_TEST_OUTPUT_HEAP,9,Contiguous 15ch 4 stages per channel
+69,STATIC,float,32,5,4,20,20,True,bypassMix,bypassMix,1,0.2,2,40,1,False,DSPLIB_TEST_OUTPUT_HEAP,9,Contiguous test 32 5ch 4 stages smoothed retune
+70,STATIC,float,32,7,4,28,28,True,bypassMix,bypassMix,1,0.2,2,40,1,False,DSPLIB_TEST_OUTPUT_HEAP,9,Contiguous 7ch 4 stages smoothed retune
+71,STATIC,float,256,7,4,28,28,False,bypassMix,none,0,0.064493,0,2,1,False,DSPLIB_TEST_OUTPUT_HEAP,9,Contiguous 7ch 4 stages block 256
+72,STATIC,float,256,7,4,28,28,True,bypassMix,none,0,0.064493,0,40,1,False,DSPLIB_TEST_OUTPUT_HEAP,9,Contiguous 7ch 4 stages block 256 40 reps
+73,STATIC,float,64,1,6,4,4,True,bypassMix,bypassMix,1,0.064493,30,40,1,False,DSPLIB_TEST_OUTPUT_HEAP,10,Scalar smoothing per channel 1 channel 6 stages still ramping at end
+74,STATIC,float,64,24,3,96,96,False,bypassMix,none,0,0.064493,0,2,1,False,DSPLIB_TEST_OUTPUT_HEAP,10,pair 24ch 3 stages odd group without 4 stage pass
+75,STATIC,float,256,4,4,16,16,False,highQ,none,0,0.064493,0,8,1,False,DSPLIB_TEST_OUTPUT_HEAP,11,High Q peaking and notch stages Q 5 to 10 shared coeffs
+76,STATIC,float,256,4,4,16,16,True,highQ,none,0,0.064493,0,8,1,False,DSPLIB_TEST_OUTPUT_HEAP,11,High Q peaking and notch stages Q 5 to 10 per channel coeffs
+77,STATIC,float,256,4,4,16,16,False,nearDc,none,0,0.064493,0,8,1,False,DSPLIB_TEST_OUTPUT_HEAP,11,Poles near z=1 1 to 200 Hz shared coeffs
+78,STATIC,float,256,4,4,16,16,True,nearDc,none,0,0.064493,0,8,1,False,DSPLIB_TEST_OUTPUT_HEAP,11,Poles near z=1 1 to 200 Hz per channel coeffs
+79,STATIC,float,32,3,3,12,12,False,highQ,highQ,1,0.064493,2,160,1,False,DSPLIB_TEST_OUTPUT_HEAP,11,High Q smoothed retune between two sets
+80,STATIC,float,32,3,3,12,12,True,nearDc,nearDc,1,0.064493,2,160,1,False,DSPLIB_TEST_OUTPUT_HEAP,11,Near DC smoothed retune per channel between two sets
+81,STATIC,float,64,17,6,68,68,False,highQ,none,0,0.064493,0,4,1,False,DSPLIB_TEST_OUTPUT_HEAP,11,High Q 17 channels 6 stages pair

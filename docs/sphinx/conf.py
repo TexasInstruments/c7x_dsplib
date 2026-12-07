@@ -210,6 +210,8 @@ _API_GROUP_ORDER = [
     ("Signal Processing", [
         "DSPLIB_fir",
         "DSPLIB_cascadeBiquad",
+        "DSPLIB_cascadeBiquadHighPrecision",
+        "DSPLIB_cascadeBiquadCoeffSmoothing",
     ]),
     ("Data Conversion & Memory", [
         "DSPLIB_fltoq15",

@@ -256,6 +256,17 @@ This section contains tables that depict the expected performance numbers for th
 \f$ \text{Cycles/Biquad} = \frac{\text{EVM Warm Cycles}}{\text{dataSize} \times \text{numChannels} \times
 \text{numStages}} \f$ \htmlinclude ./html/DSPLIB_cascadeBiquad_performance_c7504.html
 
+\subsection DSPLIB_cascadeBiquadHighPrecision DSPLIB_cascadeBiquadHighPrecision
+EVM Warm Cycles are the average over the exec calls of a test, the ramp steps of a smoothed retune
+(enableSmoothing = 1) included. \f$ \text{Cycles/Biquad} = \frac{\text{EVM Warm Cycles}}{\text{dataSize} \times
+\text{numChannels} \times \text{numStages}} \f$ \htmlinclude ./html/DSPLIB_cascadeBiquadHighPrecision_performance_c7504.html
+
+\subsection DSPLIB_cascadeBiquadCoeffSmoothing DSPLIB_cascadeBiquadCoeffSmoothing
+EVM Warm Cycles are the average over the exec calls of a test: the calls before the retune, the ramp steps
+and the calls after the ramp. \f$ \text{Cycles/Stage} = \frac{\text{EVM Warm
+Cycles}}{\text{numSets} \times \text{numStages}} \f$, numSets = numChannels with enableNChCoeffs = 1, else 1.
+\htmlinclude ./html/DSPLIB_cascadeBiquadCoeffSmoothing_performance_c7504.html
+
 \subsection DSPLIB_w_vec DSPLIB_w_vec
 \htmlinclude ./html/DSPLIB_performance_c7504_w_vec.html
 
@@ -387,6 +398,17 @@ This section contains tables that depict the expected performance numbers for th
 \subsection DSPLIB_cascadeBiquad DSPLIB_cascadeBiquad
 \f$ \text{Cycles/Biquad} = \frac{\text{EVM Warm Cycles}}{\text{dataSize} \times \text{numChannels} \times
 \text{numStages}} \f$ \htmlinclude ./html/DSPLIB_cascadeBiquad_performance_c7524.html
+
+\subsection DSPLIB_cascadeBiquadHighPrecision DSPLIB_cascadeBiquadHighPrecision
+EVM Warm Cycles are the average over the exec calls of a test, the ramp steps of a smoothed retune
+(enableSmoothing = 1) included. \f$ \text{Cycles/Biquad} = \frac{\text{EVM Warm Cycles}}{\text{dataSize} \times
+\text{numChannels} \times \text{numStages}} \f$ \htmlinclude ./html/DSPLIB_cascadeBiquadHighPrecision_performance_c7524.html
+
+\subsection DSPLIB_cascadeBiquadCoeffSmoothing DSPLIB_cascadeBiquadCoeffSmoothing
+EVM Warm Cycles are the average over the exec calls of a test: the calls before the retune, the ramp steps
+and the calls after the ramp. \f$ \text{Cycles/Stage} = \frac{\text{EVM Warm
+Cycles}}{\text{numSets} \times \text{numStages}} \f$, numSets = numChannels with enableNChCoeffs = 1, else 1.
+\htmlinclude ./html/DSPLIB_cascadeBiquadCoeffSmoothing_performance_c7524.html
 
 \subsection DSPLIB_w_vec DSPLIB_w_vec
 \htmlinclude ./html/DSPLIB_performance_c7524_w_vec.html
