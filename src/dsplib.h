@@ -74,4 +74,5 @@
 #include "common/DSPLIB_types.h"
 
 #include "DSPLIB_recip/DSPLIB_recip.h"
+#include "DSPLIB_sampleAndHold/DSPLIB_sampleAndHold.h"
 #endif /*_DSPLIB_H_*/

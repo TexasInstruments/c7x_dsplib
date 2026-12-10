@@ -182,6 +182,7 @@ _API_GROUP_ORDER = [
         "DSPLIB_logicalComparator",
         "DSPLIB_logicalNOT",
         "DSPLIB_conditionalReplace",
+        "DSPLIB_sampleAndHold",
         "DSPLIB_peakAbsoluteValue",
     ]),
     ("Matrix", [
